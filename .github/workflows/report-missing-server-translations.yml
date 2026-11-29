@@ -9,6 +9,7 @@ on:
             - .github/scripts/python_setup.sh
             - .github/scripts/report_missing_server_translations.sh
             - .github/workflows/report-missing-server-translations.yml
+            - pyproject.toml
             # As per babel.cfg
             - 'server/camcops_server/**.py'
             - 'server/camcops_server/**.mako'
