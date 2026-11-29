@@ -505,6 +505,7 @@ server/camcops_server
     tasks/tests/empsa_tests.py.rst
     tasks/tests/factories.py.rst
     tasks/tests/maas_tests.py.rst
+    tasks/tests/ocir_tests.py.rst
     tasks/tests/paradise24_tests.py.rst
     tasks/tests/perinatalpoem_tests.py.rst
     tasks/tests/rapid3_tests.py.rst
