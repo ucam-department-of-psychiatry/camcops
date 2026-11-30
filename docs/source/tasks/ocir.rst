@@ -36,10 +36,10 @@ all" and 4 = "Extremely".
 The 18 items compose six subscales:
 
 - washing (items 5, 11, 17);
-- checking (items 6, 12, 18);
-- ordering (items 1, 7, 13);
-- obsessing (items 3, 9, 15);
-- hoarding (items 2, 8, 14);
+- obsessing (items 6, 12, 18);
+- hoarding (items 1, 7, 13);
+- ordering (items 3, 9, 15);
+- checking (items 2, 8, 14);
 - mental neutralising (items 4, 10, 16);
 
 These are not stated explicitly in the source, but they can be inferred from Foa

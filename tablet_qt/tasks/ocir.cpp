@@ -47,10 +47,10 @@ const int MAX_MEAN = 4;
 const int MAX_SCORE = LAST_Q * LAST_OPTION;
 
 const QVector<int> WASHING_QUESTIONS = {5, 11, 17};
-const QVector<int> CHECKING_QUESTIONS = {6, 12, 18};
-const QVector<int> ORDERING_QUESTIONS = {1, 7, 13};
-const QVector<int> OBSESSING_QUESTIONS = {3, 9, 15};
-const QVector<int> HOARDING_QUESTIONS = {2, 8, 14};
+const QVector<int> OBSESSING_QUESTIONS = {6, 12, 18};
+const QVector<int> HOARDING_QUESTIONS = {1, 7, 13};
+const QVector<int> ORDERING_QUESTIONS = {3, 9, 15};
+const QVector<int> CHECKING_QUESTIONS = {2, 8, 14};
 const QVector<int> NEUTRALISING_QUESTIONS = {4, 10, 16};
 
 const QString Q_PREFIX("q");
