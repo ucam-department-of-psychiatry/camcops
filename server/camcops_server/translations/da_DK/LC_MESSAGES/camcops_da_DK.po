@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CamCOPS 2.3.3\n"
 "Report-Msgid-Bugs-To: rnc1001@cam.ac.uk\n"
-"POT-Creation-Date: 2026-11-27 20:24+0000\n"
+"POT-Creation-Date: 2026-11-30 09:56+0000\n"
 "PO-Revision-Date: 2026-11-27 17:21+0000\n"
 "Last-Translator: \n"
 "Language: da_DK\n"
 "Language-Team: da_DK <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.9.1\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "(Server) Devices registered with the server"
 msgstr "(Server) Enheder, der er registreret på serveren"
@@ -27,6 +27,7 @@ msgstr "CamCOPS forskningsdata dump"
 msgid "The research data dump you requested is attached."
 msgstr "Den forskningsdata-dump, du har anmodet om, er vedhæftet."
 
+#, python-brace-format
 msgid "You do not have enough space to create this download. You are allowed {total_permitted} bytes and you are have {space} bytes free. This download would need {size} bytes."
 msgstr "Du har ikke tilstrækkelig plads til at oprette denne overførsel. Du har tilladelse {total_permitted} byte, og du har {space} byte gratis. Denne overførsel skal bruge {size} byte."
 
@@ -34,6 +35,7 @@ msgstr "Du har ikke tilstrækkelig plads til at oprette denne overførsel. Du ha
 msgid "The research data dump you requested is ready to be downloaded. You will find it in your download area. It is called %s"
 msgstr "Den forskningsdata dump, du har anmodet om, er klar til at blive hentet. Du finder det i dit download område. Det kaldes %s"
 
+#, python-brace-format
 msgid "Failed to create file {filename}. Error was: {message}"
 msgstr "Filen {filename} kunne ikke oprettes. Fejlen var: {message}"
 
@@ -185,6 +187,7 @@ msgstr "Grupper"
 msgid "You have specified duplicate groups"
 msgstr "Du har angivet dublerede grupper"
 
+#, python-brace-format
 msgid "You must specify at least {} group(s)"
 msgstr "Du skal angive mindst {} grupper"
 
@@ -240,9 +243,11 @@ msgstr "Gammel adgangskode"
 msgid "Old password incorrect"
 msgstr "Gammel adgangskode er forkert"
 
+#, python-brace-format
 msgid "Choose strong passphrases. See {link}"
 msgstr "Vælg stærke adgangsudtryk. Se {link}"
 
+#, python-brace-format
 msgid "Minimum password length is {limit} characters."
 msgstr "Minimum længden af adgangskoden er {limit} tegn."
 
@@ -291,6 +296,7 @@ msgstr "Hvordan ønsker du at godkende?"
 msgid "Follow these steps:"
 msgstr "Følg disse trin:"
 
+#, python-brace-format
 msgid "Include the country code (e.g. +123) for numbers outside of the '{region_code}' region"
 msgstr "Medtag landekoden (f.eks. +123) for numre uden for området '{region_code}'"
 
@@ -692,12 +698,15 @@ msgstr "Denne politik er:"
 msgid "Email template"
 msgstr "E-mail skabelon"
 
+#, python-brace-format
 msgid "Template of email to be sent to patients when inviting them to complete the tasks in the schedule. Valid placeholders: {}"
 msgstr "Skabelon med e-mail, der skal sendes til patienter, når de inviteres til at udføre opgaverne i tidsplanen. Gyldige pladsholdere: {}"
 
+#, python-brace-format
 msgid "{bad_key} is not a valid placeholder"
 msgstr "{bad_key} er ikke en gyldig pladsholder"
 
+#, python-brace-format
 msgid "Invalid email template. Is there a missing '{' or '}' ?"
 msgstr "Ugyldig e-mail-skabelon. Mangler der '{' eller '}'?"
 
@@ -752,6 +761,7 @@ msgstr "Tillad klinikeropgaver"
 msgid "Tick this box to schedule a task that would normally be completed by (or with) a clinician"
 msgstr "Marker dette felt for at planlægge en opgave, der normalt ville være afsluttet af (eller med) en kliniker"
 
+#, python-brace-format
 msgid "You have selected the task '{task_name}', which a patient would not normally complete by themselves. If you are sure you want to do this, you must tick 'Allow clinician tasks'."
 msgstr "Du har valgt opgaven '{task_name}', som en patient normalt ikke ville fuldføre af sig selv. Hvis du er sikker på, at du vil gøre dette, skal du sætte kryds ved \"Tillad klinikeropgaver\"."
 
@@ -761,18 +771,23 @@ msgstr "'Forfalden fra' skal være nul eller flere dage"
 msgid "'Due within' must be more than zero days"
 msgstr "'Forfalden inden' skal være mere end nul dage"
 
+#, python-brace-format
 msgid "The task you have selected prohibits use in certain contexts. The group '{group_name}' has no intellectual property settings. You need to edit the group '{group_name}' to say which contexts it operates in."
 msgstr "Den valgte opgave forbyder brug i visse sammenhænge. Gruppen '{group_name}' har ingen indstillinger for immaterielle rettigheder. Du skal redigere gruppen '{group_name}' for at angive, hvilke kontekster den fungerer i."
 
+#, python-brace-format
 msgid "The group '{group_name}' associated with schedule '{schedule_name}' operates in a commercial context but the task you have selected prohibits commercial use."
 msgstr "Gruppen '{group_name}', der er knyttet til tidsplanen '{schedule_name}', fungerer i en kommerciel kontekst, men den valgte opgave forbyder kommerciel brug."
 
+#, python-brace-format
 msgid "The group '{group_name}' associated with schedule '{schedule_name}' operates in a clinical context but the task you have selected prohibits clinical use."
 msgstr "Gruppen '{group_name}', der er knyttet til tidsplanen '{schedule_name}', fungerer i en klinisk kontekst, men den opgave, du har valgt, forbyder klinisk brug."
 
+#, python-brace-format
 msgid "The group '{group_name}' associated with schedule '{schedule_name}' operates in an educational context but the task you have selected prohibits educational use."
 msgstr "Gruppen '{group_name}', der er knyttet til tidsplanen '{schedule_name}', fungerer i en uddannelsesmæssig kontekst, men den opgave, du har valgt, forbyder undervisningsbrug."
 
+#, python-brace-format
 msgid "The group '{group_name}' associated with schedule '{schedule_name}' operates in a research context but the task you have selected prohibits research use."
 msgstr "Gruppen '{group_name}', der er knyttet til tidsplanen '{schedule_name}', fungerer i en forskningskontekst, men den opgave, du har valgt, forbyder brug af forskning."
 
@@ -854,6 +869,7 @@ msgstr "Anonym"
 msgid "\"Page \" counter(page) \" of \" counter(pages)"
 msgstr "\"Side \" counter(page) \" af \" counter(pages)"
 
+#, python-brace-format
 msgid "\"{task_shortname} created {timestamp}\""
 msgstr "\"{task_shortname} oprettet {timestamp}\""
 
@@ -866,6 +882,7 @@ msgstr "Manglende patient!"
 msgid "(Server) Count current task instances"
 msgstr "(Server) Tæl aktuelle opgaveforekomster"
 
+#, python-brace-format
 msgid "{task_name} @ {due_days} days"
 msgstr "{task_name} @ {due_days} dage"
 
@@ -1041,6 +1058,7 @@ msgstr "Ja"
 msgid "consistent (no values)"
 msgstr "konsistent (ingen værdier)"
 
+#, python-brace-format
 msgid "\"{label} accessed {timestamp}\""
 msgstr "\"{label} tilgået {timestamp}\""
 
@@ -1089,6 +1107,7 @@ msgstr "Ugyldig streng."
 msgid "Permitted characters:"
 msgstr "Tilladte tegn:"
 
+#, python-brace-format
 msgid "Minimum length = {}. Maximum length = {}."
 msgstr "Minimumlængde = {}. Maksimal længde = {}."
 
@@ -1107,6 +1126,7 @@ msgstr "Ugyldig URL-adresse"
 msgid "Passwords can't be blank"
 msgstr "Adgangskoder må ikke være tomme"
 
+#, python-brace-format
 msgid "Passwords can't be shorter than {} characters"
 msgstr "Adgangskoder må ikke være kortere end {} tegn"
 
@@ -1119,9 +1139,11 @@ msgstr "Opgavetabelnavne skal starte med et bogstav og må kun indeholde alfanum
 msgid "Download filenames must (1) begin with an alphanumeric/underscore character; (2) contain only alphanumeric characters, underscores, and hyphens; and (3) end with a full stop followed by an alphanumeric/underscore extension."
 msgstr "Hent filnavne skal (1) begynde med et alfanumerisk/understregningstegn; (2) indeholder kun alfanumeriske tegn, understregningstegn og bindestreger; og (3) slutter med et fuldt stop efterfulgt af en alfanumerisk/understregningsudvidelse."
 
+#, python-brace-format
 msgid "Cannot find {object_class} with {server_pk_name}:{pk_value}"
 msgstr "{object_class} blev ikke fundet med {server_pk_name}:{pk_value}"
 
+#, python-brace-format
 msgid "There is no patient with access key '{access_key}'. Have you entered the key correctly?"
 msgstr "Der er ingen patient med adgangsnøglen '{access_key}'. Har du indtastet nøglen korrekt?"
 
@@ -1158,9 +1180,11 @@ msgstr "Godkend via SMS"
 msgid "Enter the code for CamCOPS displayed on your authentication app."
 msgstr "Indtast koden til CamCOPS, der vises på din godkendelsesapp."
 
+#, python-brace-format
 msgid "We've sent a code by email to {}."
 msgstr "Vi har sendt en kode via e-mail til {}."
 
+#, python-brace-format
 msgid "We've sent a code by text message to {}"
 msgstr "Vi har sendt en kode via sms til {}"
 
@@ -1173,6 +1197,7 @@ msgstr "E-mail sendt"
 msgid "Failed to send e-mail! Please try again or contact your administrator."
 msgstr "E-mailen kunne ikke sendes! Prøv igen, eller kontakt administratoren."
 
+#, python-brace-format
 msgid "Your CamCOPS verification code is {}"
 msgstr "Din CamCOPS -verifikationskode er {}"
 
@@ -1188,6 +1213,7 @@ msgstr "Ugyldigt brugernavn/adgangskode (eller bruger ikke godkendt)."
 msgid "(never)"
 msgstr "(aldrig)"
 
+#, python-brace-format
 msgid "Account locked until {} due to multiple login failures. Try again later or contact your administrator."
 msgstr "Kontoen er låst indtil {} på grund af flere loginfejl. Prøv igen senere, eller kontakt administratoren."
 
@@ -1197,9 +1223,11 @@ msgstr "Din adgangskode er udløbet og skal ændres."
 msgid "You have changed your password. If you store your password in your CamCOPS tablet application, remember to change it there as well."
 msgstr "Du har ændret din adgangskode. Hvis du gemmer din adgangskode i din CamCOPS tablet ansøgning, skal du huske at ændre det der så godt."
 
+#, python-brace-format
 msgid "Password changed for user '{username}'"
 msgstr "Adgangskode ændret for bruger '{username}'"
 
+#, python-brace-format
 msgid "Multi-factor authentication disabled for user '{username}'"
 msgstr "Multifaktorgodkendelse deaktiveret for brugeren '{username}'"
 
@@ -1254,6 +1282,7 @@ msgstr "der er i konflikt med en eksisterende bruger med ID"
 msgid "This user's email address is used for multi-factor authentication. If you want to remove their email address, you must first disable multi-factor authentication"
 msgstr "Denne brugers e-mail-adresse bruges til godkendelse af flere faktorer. Hvis du vil fjerne deres e-mail-adresse, skal du først deaktivere multifaktorgodkendelse"
 
+#, python-brace-format
 msgid "User {username} enabled"
 msgstr "Bruger {username} aktiveret"
 
@@ -1353,6 +1382,7 @@ msgstr "Redigere detaljer for en opgaveplan"
 msgid "Delete a task schedule"
 msgstr "Slette en opgaveplan"
 
+#, python-brace-format
 msgid "Add an item to the {schedule_name} schedule"
 msgstr "Føje et element til tidsplanen {schedule_name}"
 
@@ -1368,9 +1398,11 @@ msgstr "Ikke autoriseret til at e -maile patienter"
 msgid "Patient task schedule does not exist"
 msgstr "Patientopgaveplan findes ikke"
 
+#, python-brace-format
 msgid "Email sent to {patient_email}"
 msgstr "E-mail sendt til {patient_email}"
 
+#, python-brace-format
 msgid "Failed to send email to {patient_email}"
 msgstr "Kunne ikke sende e-mail til {patient_email}"
 
@@ -1742,12 +1774,15 @@ msgstr "Khandaker GM — MOJO — Medicin og terapier"
 msgid "Khandaker GM — MOJO — Sociodemographics"
 msgstr "Khandaker GM — MOJO — Sociodemografi"
 
+#, python-brace-format
 msgid "{money} today"
 msgstr "{money} i dag"
 
+#, python-brace-format
 msgid "{money} in {days} days"
 msgstr "{money} i {days} dage"
 
+#, python-brace-format
 msgid "Would you prefer {sir}, or {ldr}?"
 msgstr "Vil du foretrække {sir} eller {ldr}?"
 
@@ -2012,6 +2047,7 @@ msgstr "Vælg forskellige indstillinger"
 msgid "Bad request!"
 msgstr "Dårlig anmodning!"
 
+#, python-brace-format
 msgid "Change password for user: {username}"
 msgstr "Skift adgangskode for bruger: {username}"
 
@@ -2027,6 +2063,7 @@ msgstr "Trackers: numeriske oplysninger på tværs af tid"
 msgid "Please install the CamCOPS app"
 msgstr "Installer CamCOPS-appen"
 
+#, python-brace-format
 msgid "You’ve probably come here by mistake, having entered <b>{server_url}</b> into a web browser instead of into the CamCOPS app."
 msgstr "Du er sandsynligvis kommet her ved en fejltagelse efter at have <b>{server_url}</b> indtastet en webbrowser i stedet for i CamCOPS-appen."
 
@@ -2039,6 +2076,7 @@ msgstr "For Android smartphones og tablets, søg efter CamCOPS i Google Play Sto
 msgid "For iPhones and iPads, search for CamCOPS in the Apple App Store"
 msgstr "Efter iPhones og iPads skal du søge efter CamCOPS i Apple App Store"
 
+#, python-brace-format
 msgid "For Windows and Mac computers, laptops and tablets, download CamCOPS from {github_link}"
 msgstr "Til Windows- og Mac-computere, bærbare computere og tablets kan du hente CamCOPS fra {github_link}"
 
@@ -2159,6 +2197,7 @@ msgstr "pakke til"
 msgid "Choose SQL dump parameters"
 msgstr "Vælg SQL-dump parametre"
 
+#, python-brace-format
 msgid "Edit multi-factor authentication for user: {username}"
 msgstr "Rediger multifaktorgodkendelse for bruger: {username}"
 
@@ -2564,6 +2603,7 @@ msgstr "Konfigurer rapport:"
 msgid "Available reports"
 msgstr "Tilgængelige rapporter"
 
+#, python-brace-format
 msgid "Send email to {patient}"
 msgstr "Send e-mail til {patient}"
 
@@ -2750,6 +2790,7 @@ msgstr "Grupper, som bruger"
 msgid "is a member of"
 msgstr "er medlem af"
 
+#, python-brace-format
 msgid "{patient} on schedule: {schedule}"
 msgstr "{patient} på skema: {schedule}"
 
@@ -2843,6 +2884,7 @@ msgstr "Alle kendte opgaver"
 msgid "Extra string families present"
 msgstr "Ekstra strengfamilier, der er til stede"
 
+#, python-brace-format
 msgid "Task schedule items for {schedule_name}"
 msgstr "Opgaveplanelementer for {schedule_name}"
 
