@@ -876,6 +876,7 @@ SOURCES += \
     questionnairelib/quwaist.cpp \
     questionnairelib/quzoomcontainer.cpp \
     taskchains/cpftadulteatingdisorderscoiinanchain.cpp \
+    taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.cpp \
     taskchains/cpftadulteatingdisorderss3clinicalchain.cpp \
     taskchains/khandakermojochain.cpp \
     tasklib/inittasks.cpp \
@@ -1378,6 +1379,7 @@ HEADERS += \
     questionnairelib/quwaist.h \
     questionnairelib/quzoomcontainer.h \
     taskchains/cpftadulteatingdisorderscoiinanchain.h \
+    taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.h \
     taskchains/cpftadulteatingdisorderss3clinicalchain.h \
     taskchains/khandakermojochain.h \
     tasklib/inittasks.h \
