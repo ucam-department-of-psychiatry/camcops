@@ -276,6 +276,7 @@ server/camcops_server
     extra_string_templates/lynall_iam_life_TEMPLATE.xml.rst
     extra_string_templates/moca_TEMPLATE.xml.rst
     extra_string_templates/npiq_TEMPLATE.xml.rst
+    extra_string_templates/ocir_TEMPLATE.xml.rst
     extra_string_templates/ors_TEMPLATE.xml.rst
     extra_string_templates/pdss_TEMPLATE.xml.rst
     extra_string_templates/rapid3_TEMPLATE.xml.rst
