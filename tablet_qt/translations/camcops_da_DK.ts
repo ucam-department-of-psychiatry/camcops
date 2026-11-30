@@ -181,7 +181,7 @@
 <context>
     <name>AffectiveMenu</name>
     <message>
-        <location filename="../menu/affectivemenu.cpp" line="+61"/>
+        <location filename="../menu/affectivemenu.cpp" line="+62"/>
         <source>Affective (mood and anxiety) disorders</source>
         <translation>Affektive (humør og angst) lidelser</translation>
     </message>
@@ -1463,6 +1463,14 @@ Flyt venligst, når det er muligt; dette reducerer mængden af patientidentifice
         <location filename="../taskchains/cpftadulteatingdisorderscoiinanchain.cpp" line="+46"/>
         <source>COIIN-AN</source>
         <translation>COIIN-AN</translation>
+    </message>
+</context>
+<context>
+    <name>CpftAdultEatingDisordersS3ClinicalAdmissionsChain</name>
+    <message>
+        <location filename="../taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.cpp" line="+46"/>
+        <source>S3 Clinical (Admissions)</source>
+        <translation>S3 Klinisk (Indlæggelser)</translation>
     </message>
 </context>
 <context>
@@ -5579,7 +5587,7 @@ enig</translation>
 <context>
     <name>SetMenuCpftAdultEatingDisorders</name>
     <message>
-        <location filename="../menu/setmenucpftadulteatingdisorders.cpp" line="+57"/>
+        <location filename="../menu/setmenucpftadulteatingdisorders.cpp" line="+59"/>
         <source>CPFT Adult Eating Disorders Service</source>
         <translation>CPFT Voksen Spiseforstyrrelser Service</translation>
     </message>
@@ -5594,7 +5602,7 @@ enig</translation>
         <translation>Opgavekæder</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Generic measures</source>
         <translation>Generiske foranstaltninger</translation>
     </message>
@@ -5604,7 +5612,7 @@ enig</translation>
         <translation>Særlige betingelser</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Treatment/care</source>
         <translation>Behandling/pleje</translation>
     </message>
