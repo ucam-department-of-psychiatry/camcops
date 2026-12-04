@@ -82,6 +82,7 @@ from camcops_server.tasks.dast import Dast
 from camcops_server.tasks.deakin_s1_healthreview import DeakinS1HealthReview
 from camcops_server.tasks.demoquestionnaire import DemoQuestionnaire
 from camcops_server.tasks.demqol import Demqol
+from camcops_server.tasks.ders import Ders
 from camcops_server.tasks.diagnosis import DiagnosisIcd9CM, DiagnosisIcd10
 from camcops_server.tasks.distressthermometer import DistressThermometer
 

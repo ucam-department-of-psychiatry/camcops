@@ -121,6 +121,7 @@ server/camcops_server
     alembic/versions/0087_empsa.py.rst
     alembic/versions/0088_aq10.py.rst
     alembic/versions/0089_ocir.py.rst
+    alembic/versions/0090_ders.py.rst
     camcops_server.py.rst
     camcops_server_core.py.rst
     camcops_server_meta.py.rst
@@ -416,6 +417,7 @@ server/camcops_server
     tasks/deakin_s1_healthreview.py.rst
     tasks/demoquestionnaire.py.rst
     tasks/demqol.py.rst
+    tasks/ders.py.rst
     tasks/diagnosis.py.rst
     tasks/distressthermometer.py.rst
     tasks/edeq.py.rst

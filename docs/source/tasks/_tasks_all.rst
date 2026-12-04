@@ -76,6 +76,7 @@ All tasks
     deakin_s1_healthreview.rst
     demoquestionnaire.rst
     demqol.rst
+    ders.rst
     distressthermometer.rst
     edeq.rst
     elixhauserci.rst
