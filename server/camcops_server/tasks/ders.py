@@ -259,7 +259,7 @@ class Ders(  # type: ignore[misc]
         return cls.max_factor_score(cls.CLARITY_QUESTIONS)
 
     @classmethod
-    def max_factor_score(cls, questions: Iterable[int]) -> int:
+    def max_factor_score(cls, questions: list[int]) -> int:
         return len(questions) * cls.MAX_QUESTION_SCORE
 
     def score(self) -> int | None:
