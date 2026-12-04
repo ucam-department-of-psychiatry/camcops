@@ -92,6 +92,7 @@ from camcops_server.tasks.dast import Dast
 from camcops_server.tasks.deakin_s1_healthreview import DeakinS1HealthReview
 from camcops_server.tasks.demoquestionnaire import DemoQuestionnaire
 from camcops_server.tasks.demqol import Demqol, DemqolProxy
+from camcops_server.tasks.ders import Ders
 from camcops_server.tasks.diagnosis import (
     DiagnosisIcd10,
     DiagnosisIcd10Item,
@@ -282,6 +283,13 @@ class Core10Factory(TaskHasPatientFactory):
     q8 = 0
     q9 = 0
     q10 = 0
+
+
+class DersFactory(TaskHasPatientFactory):
+    class Meta:
+        model = Ders
+
+    id = factory.Sequence(lambda n: n + 1)
 
 
 class DiagnosisIcd10Factory(TaskHasPatientFactory):
