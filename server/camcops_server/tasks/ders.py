@@ -180,7 +180,7 @@ class Ders(  # type: ignore[misc]
                 name="total",
                 coltype=Integer(),
                 value=self.score(),
-                comment=self.wxstring("Total score (/{})").format(
+                comment=self.wxstring(req, "Total score (/{})").format(
                     self.MAX_TOTAL_SCORE
                 ),
             ),
@@ -188,7 +188,7 @@ class Ders(  # type: ignore[misc]
                 name=self.wxstring(req, "factor_nonacceptance"),
                 coltype=Integer(),
                 value=self.nonacceptance_score(),
-                comment=self.wxstring("Nonacceptance score (/{})").format(
+                comment=self.wxstring(req, "Nonacceptance score (/{})").format(
                     self.max_nonacceptance_score()
                 ),
             ),
@@ -196,7 +196,7 @@ class Ders(  # type: ignore[misc]
                 name=self.wxstring(req, "factor_goals"),
                 coltype=Integer(),
                 value=self.goals_score(),
-                comment=self.wxstring("Goals score (/{})").format(
+                comment=self.wxstring(req, "Goals score (/{})").format(
                     self.max_goals_score()
                 ),
             ),
@@ -204,7 +204,7 @@ class Ders(  # type: ignore[misc]
                 name=self.wxstring(req, "factor_impulse"),
                 coltype=Integer(),
                 value=self.impulse_score(),
-                comment=self.wxstring("Impulse score (/{})").format(
+                comment=self.wxstring(req, "Impulse score (/{})").format(
                     self.max_impulse_score()
                 ),
             ),
@@ -212,7 +212,7 @@ class Ders(  # type: ignore[misc]
                 name=self.wxstring(req, "factor_awarenemss"),
                 coltype=Integer(),
                 value=self.awareness_score(),
-                comment=self.wxstring("Awareness score (/{})").format(
+                comment=self.wxstring(req, "Awareness score (/{})").format(
                     self.max_awareness_score()
                 ),
             ),
@@ -220,7 +220,7 @@ class Ders(  # type: ignore[misc]
                 name=self.wxstring(req, "factor_strategies"),
                 coltype=Integer(),
                 value=self.strategies_score(),
-                comment=self.wxstring("Strategies score (/{})").format(
+                comment=self.wxstring(req, "Strategies score (/{})").format(
                     self.max_strategies_score()
                 ),
             ),
@@ -228,7 +228,7 @@ class Ders(  # type: ignore[misc]
                 name=self.wxstring(req, "factor_clarity"),
                 coltype=Integer(),
                 value=self.clarity_score(),
-                comment=self.wxstring("Clarity score (/{})").format(
+                comment=self.wxstring(req, "Clarity score (/{})").format(
                     self.max_clarity_score()
                 ),
             ),
@@ -259,7 +259,7 @@ class Ders(  # type: ignore[misc]
         return cls.max_factor_score(cls.CLARITY_QUESTIONS)
 
     @classmethod
-    def max_factor_score(cls, questions) -> int:
+    def max_factor_score(cls, questions: Iterable[int]) -> int:
         return len(questions) * cls.MAX_QUESTION_SCORE
 
     def score(self) -> int | None:
