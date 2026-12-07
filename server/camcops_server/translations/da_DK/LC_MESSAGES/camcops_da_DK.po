@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CamCOPS 2.3.3\n"
 "Report-Msgid-Bugs-To: rnc1001@cam.ac.uk\n"
-"POT-Creation-Date: 2026-11-30 09:56+0000\n"
-"PO-Revision-Date: 2026-11-27 17:21+0000\n"
+"POT-Creation-Date: 2026-12-07 14:47+0000\n"
+"PO-Revision-Date: 2026-12-07 14:46+0000\n"
 "Last-Translator: \n"
 "Language: da_DK\n"
 "Language-Team: da_DK <LL@li.org>\n"
@@ -1599,6 +1599,16 @@ msgstr "Demens livskvalitet skala, selvrapporteringsversion"
 msgid "Dementia Quality of Life measure, proxy version"
 msgstr "Demens livskvalitet skala, version besvaret af en fuldmægtig"
 
+msgid "Difficulties in Emotion Regulation Scale"
+msgstr "Difficulties in Emotion Regulation Scale [Skala for vanskeligheder med følelsesregulering]"
+
+#, python-brace-format
+msgid "[{footnote_number}] Questions {question_range}"
+msgstr "[{footnote_number}] Spørgsmål {question_range}"
+
+msgid "Statement"
+msgstr "Erklæring"
+
 msgid "Diagnostic codes, ICD-10"
 msgstr "Diagnostisk kodning (ICD-10)"
 
@@ -1830,9 +1840,6 @@ msgstr "Neuropsychiatry Inventory Questionnaire [neuropsykiatrisk opgørelse sp�
 
 msgid "Obsessive-Compulsive Inventory Revised"
 msgstr "Obsessive-Compulsive Inventory Revised [Obsessiv-Kompulsiv Inventar]"
-
-msgid "Statement"
-msgstr "Erklæring"
 
 msgid "Outcome Rating Scale"
 msgstr "Outcome Rating Scale [resultat vurdering skala]"

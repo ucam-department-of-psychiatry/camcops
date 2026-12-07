@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CamCOPS 2.4.25\n"
 "Report-Msgid-Bugs-To: rnc1001@cam.ac.uk\n"
-"POT-Creation-Date: 2026-11-30 09:56+0000\n"
+"POT-Creation-Date: 2026-12-07 14:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1574,6 +1574,16 @@ msgstr ""
 msgid "Dementia Quality of Life measure, proxy version"
 msgstr ""
 
+msgid "Difficulties in Emotion Regulation Scale"
+msgstr ""
+
+#, python-brace-format
+msgid "[{footnote_number}] Questions {question_range}"
+msgstr ""
+
+msgid "Statement"
+msgstr ""
+
 msgid "Diagnostic codes, ICD-10"
 msgstr ""
 
@@ -1804,9 +1814,6 @@ msgid "Neuropsychiatric Inventory Questionnaire"
 msgstr ""
 
 msgid "Obsessive-Compulsive Inventory Revised"
-msgstr ""
-
-msgid "Statement"
 msgstr ""
 
 msgid "Outcome Rating Scale"
