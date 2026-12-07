@@ -22,6 +22,7 @@
 
 #include "tasks/aq10.h"
 #include "tasks/cia.h"
+#include "tasks/ders.h"
 #include "tasks/edeq.h"
 #include "tasks/eq5d5l.h"
 #include "tasks/gad7.h"
@@ -40,6 +41,7 @@ CpftAdultEatingDisordersS3ClinicalAdmissionsChain::
             Phq9::PHQ9_TABLENAME,
             Aq10::AQ10_TABLENAME,
             Ocir::OCIR_TABLENAME,
+            Ders::DERS_TABLENAME,
         },
         TaskChain::CreationMethod::OnDemandOrAbort,
         // ... as per JES 2023-03-14; also the default.

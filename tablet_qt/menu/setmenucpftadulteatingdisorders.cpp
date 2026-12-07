@@ -32,6 +32,7 @@
 #include "tasks/cet.h"
 #include "tasks/chit.h"
 #include "tasks/cia.h"
+#include "tasks/ders.h"
 #include "tasks/edeq.h"
 #include "tasks/eq5d5l.h"
 #include "tasks/gad7.h"
@@ -93,6 +94,7 @@ void SetMenuCpftAdultEatingDisorders::makeItems()
         MAKE_TASK_MENU_ITEM(Bmi::BMI_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Cet::CET_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Cia::CIA_TABLENAME, m_app),
+        MAKE_TASK_MENU_ITEM(Ders::DERS_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Edeq::EDEQ_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Gad7::GAD7_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Ocir::OCIR_TABLENAME, m_app),
