@@ -49,7 +49,12 @@ Intellectual property rights
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To be confirmed. https://www.nctsn.org/measures/difficulties-emotion-regulation-scale
-says there is no copyright.
+claim there is no copyright.
+
+The scoring instructions at https://healccc.com/wp-content/uploads/2025/08/Scoring-Instructions-DERS.pdf state:
+
+    © 2025 Kim L. Gratz and Matthew T. Tull / New Harbinger Publications.
+    Permission is granted to the reader to reproduce this form for personal use.
 
 
 Source
