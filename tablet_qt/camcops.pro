@@ -938,6 +938,7 @@ SOURCES += \
     tasks/demoquestionnaire.cpp \
     tasks/demqol.cpp \
     tasks/demqolproxy.cpp \
+    tasks/ders.cpp \
     tasks/diagnosisicd10.cpp \
     tasks/diagnosisicd9cm.cpp \
     tasks/distressthermometer.cpp \
@@ -1441,6 +1442,7 @@ HEADERS += \
     tasks/demoquestionnaire.h \
     tasks/demqol.h \
     tasks/demqolproxy.h \
+    tasks/ders.h \
     tasks/diagnosisicd10.h \
     tasks/diagnosisicd9cm.h \
     tasks/distressthermometer.h \

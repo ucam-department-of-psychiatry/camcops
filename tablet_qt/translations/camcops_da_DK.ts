@@ -2485,6 +2485,19 @@ enig</translation>
     </message>
 </context>
 <context>
+    <name>Ders</name>
+    <message>
+        <location filename="../tasks/ders.cpp" line="+96"/>
+        <source>Difficulties in Emotion Regulation Scale</source>
+        <translation>Difficulties in Emotion Regulation Scale [Skala for vanskeligheder med følelsesregulering]</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A 36-item, self-report measure developed to assess clinically relevant difficulties in emotion regulation.</source>
+        <translation>Et selvrapporteringsinstrument med 36 punkter, udviklet til at vurdere klinisk relevante vanskeligheder med følelsesregulering.</translation>
+    </message>
+</context>
+<context>
     <name>DiagnosisIcd10</name>
     <message>
         <location filename="../tasks/diagnosisicd10.cpp" line="+55"/>

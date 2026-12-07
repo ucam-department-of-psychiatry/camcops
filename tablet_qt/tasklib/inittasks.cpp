@@ -68,6 +68,7 @@
 #include "tasks/demoquestionnaire.h"
 #include "tasks/demqol.h"
 #include "tasks/demqolproxy.h"
+#include "tasks/ders.h"
 #include "tasks/diagnosisicd10.h"
 #include "tasks/diagnosisicd9cm.h"
 #include "tasks/distressthermometer.h"
@@ -217,6 +218,7 @@ void InitTasks(TaskFactory& factory)
     initializeDemoQuestionnaire(factory);
     initializeDemqol(factory);
     initializeDemqolProxy(factory);
+    initializeDers(factory);
     initializeDiagnosisIcd9CM(factory);
     initializeDiagnosisIcd10(factory);
     initializeDistressThermometer(factory);

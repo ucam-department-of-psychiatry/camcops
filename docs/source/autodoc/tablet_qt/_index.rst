@@ -718,6 +718,8 @@ tablet_qt
     tasks/demqol.h.rst
     tasks/demqolproxy.cpp.rst
     tasks/demqolproxy.h.rst
+    tasks/ders.cpp.rst
+    tasks/ders.h.rst
     tasks/diagnosisicd10.cpp.rst
     tasks/diagnosisicd10.h.rst
     tasks/diagnosisicd9cm.cpp.rst
