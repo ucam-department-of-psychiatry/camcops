@@ -173,64 +173,54 @@ class Ders(  # type: ignore[misc]
         ]
 
     def get_summaries(self, req: CamcopsRequest) -> list[SummaryElement]:
-        # TODO: Sort out these stringd
-
         return self.standard_task_summary_fields() + [
             SummaryElement(
                 name="total",
                 coltype=Integer(),
                 value=self.score(),
-                comment=self.wxstring(req, "Total score (/{})").format(
-                    self.MAX_TOTAL_SCORE
-                ),
+                comment=f"Total score (/{self.MAX_TOTAL_SCORE})",
             ),
             SummaryElement(
-                name=self.wxstring(req, "factor_nonacceptance"),
+                name="nonacceptance_score",
                 coltype=Integer(),
                 value=self.nonacceptance_score(),
-                comment=self.wxstring(req, "Nonacceptance score (/{})").format(
+                comment="Nonacceptance score (/{})".format(
                     self.max_nonacceptance_score()
                 ),
             ),
             SummaryElement(
-                name=self.wxstring(req, "factor_goals"),
+                name="goals_score",
                 coltype=Integer(),
                 value=self.goals_score(),
-                comment=self.wxstring(req, "Goals score (/{})").format(
-                    self.max_goals_score()
-                ),
+                comment="Goals score (/{})".format(self.max_goals_score()),
             ),
             SummaryElement(
-                name=self.wxstring(req, "factor_impulse"),
+                name="impulse_score",
                 coltype=Integer(),
                 value=self.impulse_score(),
-                comment=self.wxstring(req, "Impulse score (/{})").format(
-                    self.max_impulse_score()
-                ),
+                comment="Impulse score (/{})".format(self.max_impulse_score()),
             ),
             SummaryElement(
-                name=self.wxstring(req, "factor_awarenemss"),
+                name="awareness_score",
                 coltype=Integer(),
                 value=self.awareness_score(),
-                comment=self.wxstring(req, "Awareness score (/{})").format(
+                comment="Awareness score (/{})".format(
                     self.max_awareness_score()
                 ),
             ),
             SummaryElement(
-                name=self.wxstring(req, "factor_strategies"),
+                name="strategies_score",
                 coltype=Integer(),
                 value=self.strategies_score(),
-                comment=self.wxstring(req, "Strategies score (/{})").format(
+                comment="Strategies score (/{})".format(
                     self.max_strategies_score()
                 ),
             ),
             SummaryElement(
-                name=self.wxstring(req, "factor_clarity"),
+                name="clarity_score",
                 coltype=Integer(),
                 value=self.clarity_score(),
-                comment=self.wxstring(req, "Clarity score (/{})").format(
-                    self.max_clarity_score()
-                ),
+                comment="Clarity score (/{})".format(self.max_clarity_score()),
             ),
         ]
 
