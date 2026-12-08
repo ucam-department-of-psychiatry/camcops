@@ -39,6 +39,7 @@
 #include "tasks/icd10manic.h"
 #include "tasks/icd10mixed.h"
 #include "tasks/iesr.h"
+#include "tasks/ocir.h"
 #include "tasks/pcl5.h"
 #include "tasks/pclc.h"
 #include "tasks/pclm.h"
@@ -83,6 +84,7 @@ void AffectiveMenu::makeItems()
         MAKE_TASK_MENU_ITEM(Icd10Mixed::ICD10MIXED_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Iesr::IESR_TABLENAME, m_app),
         // PERMISSION REFUSED: MAKE_TASK_MENU_ITEM("madrs", m_app),
+        MAKE_TASK_MENU_ITEM(Ocir::OCIR_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Pcl5::PCL5_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(PclM::PCLM_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(PclC::PCLC_TABLENAME, m_app),
