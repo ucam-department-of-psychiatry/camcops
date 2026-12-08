@@ -23,6 +23,8 @@ camcops_server/cc_modules/tests/cc_proquint_tests.py
 
 ===============================================================================
 
+Test conversion of integers into Pronounceable Quintuplets (proquints).
+
 """
 
 import random
@@ -36,7 +38,6 @@ from camcops_server.cc_modules.cc_proquint import (
     proquint_from_uuid,
     uuid_from_proquint,
 )
-
 
 # =============================================================================
 # Unit tests

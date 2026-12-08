@@ -43,6 +43,7 @@ from camcops_server.tasks.aims import Aims
 from camcops_server.tasks.apeqpt import Apeqpt
 from camcops_server.tasks.apeq_cpft_perinatal import APEQCPFTPerinatal
 from camcops_server.tasks.aq import Aq
+from camcops_server.tasks.aq10 import Aq10
 from camcops_server.tasks.asdas import Asdas
 from camcops_server.tasks.audit import Audit, AuditC
 from camcops_server.tasks.badls import Badls
@@ -91,6 +92,7 @@ from camcops_server.tasks.dast import Dast
 from camcops_server.tasks.deakin_s1_healthreview import DeakinS1HealthReview
 from camcops_server.tasks.demoquestionnaire import DemoQuestionnaire
 from camcops_server.tasks.demqol import Demqol, DemqolProxy
+from camcops_server.tasks.ders import Ders
 from camcops_server.tasks.diagnosis import (
     DiagnosisIcd10,
     DiagnosisIcd10Item,
@@ -150,6 +152,7 @@ from camcops_server.tasks.mfi20 import Mfi20
 from camcops_server.tasks.moca import Moca
 from camcops_server.tasks.nart import Nart
 from camcops_server.tasks.npiq import NpiQ
+from camcops_server.tasks.ocir import Ocir
 from camcops_server.tasks.ors import Ors
 from camcops_server.tasks.panss import Panss
 from camcops_server.tasks.paradise24 import Paradise24
@@ -281,6 +284,13 @@ class Core10Factory(TaskHasPatientFactory):
     q8 = 0
     q9 = 0
     q10 = 0
+
+
+class DersFactory(TaskHasPatientFactory):
+    class Meta:
+        model = Ders
+
+    id = factory.Sequence(lambda n: n + 1)
 
 
 class DiagnosisIcd10Factory(TaskHasPatientFactory):
@@ -416,6 +426,13 @@ class AimsFactory(TaskHasPatientFactory):
 class AqFactory(TaskHasPatientFactory):
     class Meta:
         model = Aq
+
+    id = factory.Sequence(lambda n: n + 1)
+
+
+class Aq10Factory(TaskHasPatientFactory):
+    class Meta:
+        model = Aq10
 
     id = factory.Sequence(lambda n: n + 1)
 
@@ -1084,6 +1101,13 @@ class NartFactory(TaskHasPatientFactory):
 class NpiQFactory(TaskHasPatientFactory):
     class Meta:
         model = NpiQ
+
+    id = factory.Sequence(lambda n: n + 1)
+
+
+class OcirFactory(TaskHasPatientFactory):
+    class Meta:
+        model = Ocir
 
     id = factory.Sequence(lambda n: n + 1)
 

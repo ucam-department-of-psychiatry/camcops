@@ -23,12 +23,13 @@ camcops_server/tasks/tests/basdai_tests.py
 
 ===============================================================================
 
+**Test Bath Ankylosing Spondylitis Disease Activity Index (BASDAI) task.**
+
 """
 
 from unittest import mock, TestCase
 
 from camcops_server.tasks.basdai import Basdai
-
 
 # =============================================================================
 # Unit tests

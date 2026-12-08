@@ -188,7 +188,7 @@ class DiagnosisBase(  # type: ignore[misc]
         comment="Date that diagnoses relate to",
     )
 
-    items = None  # type: List[DiagnosisItemBase]
+    items: list[DiagnosisItemBase] = None
     # ... must be overridden by a relationship
 
     hl7_coding_system = "?"
@@ -201,7 +201,9 @@ class DiagnosisBase(  # type: ignore[misc]
             return False
         if self.get_num_items() == 0:
             return False
-        for item in self.items:  # type: DiagnosisItemBase
+
+        item: DiagnosisItemBase
+        for item in self.items:
             if item.is_empty():
                 return False
         return True
@@ -215,10 +217,16 @@ class DiagnosisBase(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="10%">Diagnosis #</th>
-                    <th width="10%">Code</th>
-                    <th width="40%">Description</th>
-                    <th width="40%">Comment</th>
+                    <colgroup>
+                        <col class="diagnosis-diagnosis-col" />
+                        <col class="diagnosis-code-col" />
+                        <col class="diagnosis-description-col" />
+                        <col class="diagnosis-comment-col" />
+                    </colgroup>
+                    <th>Diagnosis #</th>
+                    <th>Code</th>
+                    <th>Description</th>
+                    <th>Comment</th>
                 </tr>
         """
         for item in self.items:

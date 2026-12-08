@@ -50,7 +50,6 @@ from camcops_server.cc_modules.cc_task import (
 from camcops_server.cc_modules.cc_text import SS
 from camcops_server.cc_modules.cc_trackerhelpers import TrackerInfo
 
-
 # =============================================================================
 # IES-R
 # =============================================================================
@@ -260,8 +259,12 @@ class Iesr(  # type: ignore[misc]
             </table>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="75%">Question</th>
-                    <th width="25%">Answer (0–4)</th>
+                    <colgroup>
+                        <col class="iesr-question-col" />
+                        <col class="iesr-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer (0–4)</th>
                 </tr>
         """  # noqa
         for q in range(1, self.NQUESTIONS + 1):
@@ -272,12 +275,9 @@ class Iesr(  # type: ignore[misc]
                 else None
             )
             h += tr(self.wxstring(req, "q" + str(q)), answer(fa))
-        h += (
-            """
+        h += """
             </table>
-        """
-            + DATA_COLLECTION_UNLESS_UPGRADED_DIV
-        )
+        """ + DATA_COLLECTION_UNLESS_UPGRADED_DIV
         return h
 
     def get_snomed_codes(self, req: CamcopsRequest) -> List[SnomedExpression]:

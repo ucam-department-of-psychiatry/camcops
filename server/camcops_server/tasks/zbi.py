@@ -47,7 +47,6 @@ from camcops_server.cc_modules.cc_task import (
     TaskHasRespondentMixin,
 )
 
-
 # =============================================================================
 # ZBI
 # =============================================================================
@@ -150,7 +149,10 @@ class Zbi12(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="75%">Question</th>
+                    <colgroup>
+                        <col class="zbi12-question-col" />
+                    </colgroup>
+                    <th>Question</th>
                     <th width="25%">Answer ({self.MIN_PER_Q}–{self.MAX_PER_Q})
                     </th>
                 </tr>
@@ -163,10 +165,7 @@ class Zbi12(  # type: ignore[misc]
                 else None
             )
             h += tr(self.wxstring(req, "q" + str(q)), answer(fa))
-        h += (
-            """
+        h += """
             </table>
-        """
-            + DATA_COLLECTION_UNLESS_UPGRADED_DIV
-        )
+        """ + DATA_COLLECTION_UNLESS_UPGRADED_DIV
         return h

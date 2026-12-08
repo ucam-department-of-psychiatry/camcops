@@ -11,6 +11,7 @@ on:
             - .github/scripts/change_apt_mirror.sh
             - .github/scripts/cpp_tests.sh
             - .github/scripts/python_setup.sh
+            - .github/scripts/qt_untagged_release_id.txt
             - .github/workflows/cpp-tests.yml
             - tablet_qt/versions/qt_version.txt
             - tablet_qt/tools/build_qt.py
@@ -20,7 +21,7 @@ jobs:
     cpp-tests:
         runs-on: ubuntu-22.04
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - name: Work out Qt release
               # We use the version of Qt built by the build-qt.yml action. This
               # abuses the GitHub release mechanism by making a draft release
@@ -121,9 +122,9 @@ jobs:
                   llvm \
                   python3
 
-            - uses: actions/setup-python@v5
+            - uses: actions/setup-python@v7
               with:
-                  python-version: 3.9
+                  python-version: "3.11"
 
             - name: C++ tests
               run: |

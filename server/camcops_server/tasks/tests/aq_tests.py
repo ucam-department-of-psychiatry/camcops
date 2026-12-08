@@ -23,6 +23,8 @@ camcops_server/tasks/tests/aq_tests.py
 
 ===============================================================================
 
+Test AQ task.
+
 """
 
 from unittest import TestCase

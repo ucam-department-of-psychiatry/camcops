@@ -46,7 +46,6 @@ from camcops_server.cc_modules.cc_sqla_coltypes import (
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
 from camcops_server.cc_modules.cc_trackerhelpers import TrackerInfo
 
-
 # =============================================================================
 # QoL-SG
 # =============================================================================
@@ -167,7 +166,14 @@ class QolSG(TaskHasPatientMixin, Task):  # type: ignore[misc]
                 Values &lt;0 and &gt;1 are possible with some gambles.
             </div>
             <table class="{CssClass.TASKDETAIL}">
-                <tr><th width="50%">Measure</th><th width="50%">Value</th></tr>
+                <tr>
+                    <colgroup>
+                        <col class="qolsg-measure-col" />
+                        <col class="qolsg-value-col" />
+                    </colgroup>
+                    <th>Measure</th>
+                    <th>Value</th>
+                </tr>
         """
         h += tr_qa("Category choice: start time", self.category_start_time)
         h += tr_qa(

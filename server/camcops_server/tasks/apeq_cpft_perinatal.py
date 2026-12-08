@@ -25,7 +25,7 @@ camcops_server/tasks/apeq_cpft_perinatal.py
 
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Type
+from typing import Any, List, Optional, Tuple, Type
 
 from cardinal_pythonlib.classes import classproperty
 
@@ -51,7 +51,6 @@ from camcops_server.cc_modules.cc_sqla_coltypes import (
 )
 from camcops_server.cc_modules.cc_task import Task
 from camcops_server.cc_modules.cc_spreadsheet import SpreadsheetPage
-
 
 # =============================================================================
 # APEQCPFTPerinatal
@@ -123,10 +122,10 @@ class APEQCPFTPerinatal(Task):
         return self.all_fields_not_none(self.REQUIRED_FIELDS)
 
     def get_task_html(self, req: CamcopsRequest) -> str:
-        options_main = {None: "?"}  # type: Dict[Optional[int], str]
+        options_main: dict[int | None, str] = {None: "?"}
         for o in range(0, 2 + 1):
             options_main[o] = self.wxstring(req, f"main_a{o}")
-        options_ff = {None: "?"}  # type: Dict[Optional[int], str]
+        options_ff: dict[int | None, str] = {None: "?"}
         for o in range(0, 5 + 1):
             options_ff[o] = self.wxstring(req, f"ff_a{o}")
 
@@ -148,8 +147,12 @@ class APEQCPFTPerinatal(Task):
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="60%">Question</th>
-                    <th width="40%">Answer</th>
+                    <colgroup>
+                        <col class="apeq-cpft-perinatal-question-col" />
+                        <col class="apeq-cpft-perinatal-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer</th>
                 </tr>
                 {q_a}
                 {tr_qa(self.wxstring(req, "q_ff_rating"),

@@ -38,6 +38,7 @@ Quick links:
 - :ref:`2023 <changelog_2023>`
 - :ref:`2024 <changelog_2024>`
 - :ref:`2025 <changelog_2025>`
+- :ref:`2026 <changelog_2026>`
 
 - :ref:`v2.3.3 <changelog_v2.3.3>`
 - :ref:`v2.3.4 <changelog_v2.3.4>`
@@ -69,6 +70,8 @@ Quick links:
 - :ref:`v2.4.21 <changelog_v2.4.21>`
 - :ref:`v2.4.22 <changelog_v2.4.22>`
 - :ref:`v2.4.23 <changelog_v2.4.23>`
+- :ref:`v2.4.24 <changelog_v2.4.24>`
+- :ref:`v2.4.25 <changelog_v2.4.25>`
 
 Contributors
 ------------
@@ -3919,7 +3922,7 @@ Current C++/SQLite client, Python/SQLAlchemy server
   is rotated.
   https://github.com/ucam-department-of-psychiatry/camcops/issues/347
 
-- New task: :ref:`The Adult Autism Spectrum Quotient (AQ) <aq>`. (Database revision 0085.)
+- New task: :ref:`Autism Spectrum Quotient (AQ) (Adult) <aq>`. (Database revision 0085.)
 
 - Fix a bug where if the user entered an incorrect password and then cancelled the
   dialog to prompt them to delete the database, it was impossible for them to then
@@ -4006,8 +4009,15 @@ Current C++/SQLite client, Python/SQLAlchemy server
   was broken in the demonstration task such that you couldn't enter a valid negative number.
   https://github.com/ucam-department-of-psychiatry/camcops/issues/407
 
-**Client and server v2.4.24, IN PROGRESS**
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. _changelog_2026:
+
+2026
+~~~~
+
+.. _changelog_v2.4.24:
+
+**Client and server v2.4.24, released 23 Jan 2026**
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Bump CherryPy to fix error ``AttributeError: module 'inspect' has no attribute
   'getargspec'`` when running ``camcops_server`` commands on Python 3.11 and
@@ -4019,5 +4029,40 @@ Current C++/SQLite client, Python/SQLAlchemy server
   November 2025).
   https://github.com/ucam-department-of-psychiatry/camcops/issues/415
 
-- New task: :ref:`Patient Global Impression of Change (PGI-C)
-  <pgic>`. (Database revision 0088.)
+=======
+- **Minimum Python version now Python 3.10.**. Python 3.9 has reached end-of-life.
+
+- Fix bug where it was not possible for a single user to upload tasks because of
+  an incomplete patient registration.
+  https://github.com/ucam-department-of-psychiatry/camcops/issues/367
+
+.. _changelog_v2.4.25:
+
+**Client and server v2.4.25, released 31 Oct 2026**
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Replace wkhtmltopdf and PDFKit, neither of which are maintained with Weasyprint.
+  https://github.com/ucam-department-of-psychiatry/camcops/issues/383
+
+- Qt version now 6.5.9.
+
+- SQL Cipher version is now v4.18.0, based on SQLite 3.53.4
+
+- New task: :ref:`Autism Spectrum Quotient (10 items) (AQ-10) (Adult) <aq10>`. (Database revision 0088.)
+
+- Update the Docker image to use Debian 12. Debian 11 has now reached end-of-life.
+
+- Update the version of MySQL used when running the CamCOPS database in a Docker container to 8.4.
+
+- **Minimum Python version now Python 3.11.**. Python 3.10 has reached end-of-life.
+
+- Update OpenSSL to 3.5 LTS.
+
+**Client and server v2.4.26, IN PROGRESS**
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- New task: :ref:`Obsessive-Compulsive Inventory Revised (OCI-R) <ocir>`. (Database revision 0089.)
+
+- New task: :ref:`Difficulties in Emotion Regulation Scale (DERS) <ders>`. (Database revision 0090.)
+
+- New task: :ref:`Patient Global Impression of Change (PGI-C) <pgic>`. (Database revision 0091.)

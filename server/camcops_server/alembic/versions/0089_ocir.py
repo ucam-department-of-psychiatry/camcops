@@ -1,5 +1,5 @@
 """
-camcops_server/alembic/versions/0088_pgic.py
+camcops_server/alembic/versions/0089_ocir.py
 
 ===============================================================================
 
@@ -25,11 +25,11 @@ camcops_server/alembic/versions/0088_pgic.py
 
 DATABASE REVISION SCRIPT
 
-pgic
+ocir
 
-Revision ID: 0088
-Revises: 0087
-Creation date: 2025-10-03 15:13:18.149358
+Revision ID: 0089
+Revises: 0088
+Creation date: 2026-09-18 11:01:00.941762
 
 """
 
@@ -45,13 +45,12 @@ from camcops_server.cc_modules.cc_sqla_coltypes import (
     SemanticVersionColType,
 )
 
-
 # =============================================================================
 # Revision identifiers, used by Alembic.
 # =============================================================================
 
-revision = "0088"
-down_revision = "0087"
+revision = "0089"
+down_revision = "0088"
 branch_labels = None
 depends_on = None
 
@@ -62,14 +61,89 @@ depends_on = None
 
 
 # noinspection PyPep8,PyTypeChecker
-def upgrade() -> None:  # a lot of columns for metadata beyond PGIC itself
+def upgrade() -> None:
     op.create_table(
-        "pgic",
+        "ocir",
         sa.Column(
-            "question",
+            "q1", sa.Integer(), nullable=True, comment="q1 - things get in way"
+        ),
+        sa.Column(
+            "q2", sa.Integer(), nullable=True, comment="q2 - check things"
+        ),
+        sa.Column(
+            "q3",
             sa.Integer(),
             nullable=True,
-            comment="1 Very Much Improved to 7 Very Much Worse",
+            comment="q3 - objects not arranged",
+        ),
+        sa.Column(
+            "q4",
+            sa.Integer(),
+            nullable=True,
+            comment="q4 - compelled to count",
+        ),
+        sa.Column(
+            "q5",
+            sa.Integer(),
+            nullable=True,
+            comment="q5 - object touched by strangers",
+        ),
+        sa.Column(
+            "q6", sa.Integer(), nullable=True, comment="q6 - control thoughts"
+        ),
+        sa.Column(
+            "q7", sa.Integer(), nullable=True, comment="q7 - collect things"
+        ),
+        sa.Column(
+            "q8", sa.Integer(), nullable=True, comment="q8 - check doors etc"
+        ),
+        sa.Column(
+            "q9",
+            sa.Integer(),
+            nullable=True,
+            comment="q9 - others change arrangement",
+        ),
+        sa.Column(
+            "q10", sa.Integer(), nullable=True, comment="q10 - repeat numbers"
+        ),
+        sa.Column(
+            "q11",
+            sa.Integer(),
+            nullable=True,
+            comment="q11 - feel contaminated",
+        ),
+        sa.Column(
+            "q12",
+            sa.Integer(),
+            nullable=True,
+            comment="q12 - unpleasant thoughts",
+        ),
+        sa.Column(
+            "q13",
+            sa.Integer(),
+            nullable=True,
+            comment="q13 - avoid throwing away",
+        ),
+        sa.Column(
+            "q14", sa.Integer(), nullable=True, comment="q14 - check gas etc"
+        ),
+        sa.Column(
+            "q15",
+            sa.Integer(),
+            nullable=True,
+            comment="q15 - particular order",
+        ),
+        sa.Column(
+            "q16",
+            sa.Integer(),
+            nullable=True,
+            comment="q16 - good and bad numbers",
+        ),
+        sa.Column(
+            "q17", sa.Integer(), nullable=True, comment="q17 - handwashing"
+        ),
+        sa.Column(
+            "q18", sa.Integer(), nullable=True, comment="q18 - nasty thoughts"
         ),
         sa.Column(
             "patient_id",
@@ -98,8 +172,8 @@ def upgrade() -> None:  # a lot of columns for metadata beyond PGIC itself
             sa.Boolean(),
             nullable=True,
             comment=(
-                "(TASK) Was the first exit from the task because it was "
-                "finished (1)?"
+                "(TASK) Was the first exit from the task because it was"
+                " finished (1)?"
             ),
         ),
         sa.Column(
@@ -107,72 +181,72 @@ def upgrade() -> None:  # a lot of columns for metadata beyond PGIC itself
             sa.Boolean(),
             nullable=True,
             comment=(
-                "(TASK) Was the first exit from this task because it was "
-                "aborted (1)?"
+                "(TASK) Was the first exit from this task because it was"
+                " aborted (1)?"
             ),
         ),
         sa.Column(
             "editing_time_s",
             sa.Float(),
             nullable=True,
-            comment=("(TASK) Time spent editing (s)"),
+            comment="(TASK) Time spent editing (s)",
         ),
         sa.Column(
             "_pk",
             sa.Integer(),
             autoincrement=True,
             nullable=False,
-            comment=("(SERVER) Primary key (on the server)"),
+            comment="(SERVER) Primary key (on the server)",
         ),
         sa.Column(
             "_device_id",
             sa.Integer(),
             nullable=False,
-            comment=("(SERVER) ID of the source tablet device"),
+            comment="(SERVER) ID of the source tablet device",
         ),
         sa.Column(
             "_era",
             sa.String(length=32),
             nullable=False,
             comment=(
-                "(SERVER) 'NOW', or when this row was preserved and removed "
-                "from the source device (UTC ISO 8601)"
+                "(SERVER) 'NOW', or when this row was preserved and removed"
+                " from the source device (UTC ISO 8601)"
             ),
         ),
         sa.Column(
             "_current",
             sa.Boolean(),
             nullable=False,
-            comment=("(SERVER) Is the row current (1) or not (0)?"),
+            comment="(SERVER) Is the row current (1) or not (0)?",
         ),
         sa.Column(
             "_when_added_exact",
             PendulumDateTimeAsIsoTextColType(length=32),
             nullable=True,
-            comment=("(SERVER) Date/time this row was added (ISO 8601)"),
+            comment="(SERVER) Date/time this row was added (ISO 8601)",
         ),
         sa.Column(
             "_when_added_batch_utc",
             sa.DateTime(),
             nullable=True,
             comment=(
-                "(SERVER) Date/time of the upload batch that added this row "
-                "(DATETIME in UTC)"
+                "(SERVER) Date/time of the upload batch that added this row"
+                " (DATETIME in UTC)"
             ),
         ),
         sa.Column(
             "_adding_user_id",
             sa.Integer(),
             nullable=True,
-            comment=("(SERVER) ID of user that added this row"),
+            comment="(SERVER) ID of user that added this row",
         ),
         sa.Column(
             "_when_removed_exact",
             PendulumDateTimeAsIsoTextColType(length=32),
             nullable=True,
             comment=(
-                "(SERVER) Date/time this row was removed, "
-                "i.e. made not current (ISO 8601)"
+                "(SERVER) Date/time this row was removed, i.e. made not "
+                "current (ISO 8601)"
             ),
         ),
         sa.Column(
@@ -180,21 +254,21 @@ def upgrade() -> None:  # a lot of columns for metadata beyond PGIC itself
             sa.DateTime(),
             nullable=True,
             comment=(
-                "(SERVER) Date/time of the upload batch that removed this row "
-                "(DATETIME in UTC)"
+                "(SERVER) Date/time of the upload batch that removed this row"
+                " (DATETIME in UTC)"
             ),
         ),
         sa.Column(
             "_removing_user_id",
             sa.Integer(),
             nullable=True,
-            comment=("(SERVER) ID of user that removed this row"),
+            comment="(SERVER) ID of user that removed this row",
         ),
         sa.Column(
             "_preserving_user_id",
             sa.Integer(),
             nullable=True,
-            comment=("(SERVER) ID of user that preserved this row"),
+            comment="(SERVER) ID of user that preserved this row",
         ),
         sa.Column(
             "_forcibly_preserved",
@@ -209,149 +283,143 @@ def upgrade() -> None:  # a lot of columns for metadata beyond PGIC itself
             "_predecessor_pk",
             sa.Integer(),
             nullable=True,
-            comment=(
-                "(SERVER) PK of predecessor record, prior to modification"
-            ),
+            comment="(SERVER) PK of predecessor record, prior to modification",
         ),
         sa.Column(
             "_successor_pk",
             sa.Integer(),
             nullable=True,
             comment=(
-                "(SERVER) PK of successor record  (after modification) or "
-                "NULL (whilst live, or after deletion)"
+                "(SERVER) PK of successor record  (after modification) or NULL"
+                " (whilst live, or after deletion)"
             ),
         ),
         sa.Column(
             "_manually_erased",
             sa.Boolean(),
             nullable=True,
-            comment=("(SERVER) Record manually erased (content destroyed)?"),
+            comment="(SERVER) Record manually erased (content destroyed)?",
         ),
         sa.Column(
             "_manually_erased_at",
             PendulumDateTimeAsIsoTextColType(length=32),
             nullable=True,
-            comment=("(SERVER) Date/time of manual erasure (ISO 8601)"),
+            comment="(SERVER) Date/time of manual erasure (ISO 8601)",
         ),
         sa.Column(
             "_manually_erasing_user_id",
             sa.Integer(),
             nullable=True,
-            comment=("(SERVER) ID of user that erased this row manually"),
+            comment="(SERVER) ID of user that erased this row manually",
         ),
         sa.Column(
             "_camcops_version",
             SemanticVersionColType(length=147),
             nullable=True,
-            comment=(
-                "(SERVER) CamCOPS version number of the uploading device"
-            ),
+            comment="(SERVER) CamCOPS version number of the uploading device",
         ),
         sa.Column(
             "_addition_pending",
             sa.Boolean(),
             nullable=False,
-            comment=("(SERVER) Addition pending?"),
+            comment="(SERVER) Addition pending?",
         ),
         sa.Column(
             "_removal_pending",
             sa.Boolean(),
             nullable=True,
-            comment=("(SERVER) Removal pending?"),
+            comment="(SERVER) Removal pending?",
         ),
         sa.Column(
             "_group_id",
             sa.Integer(),
             nullable=False,
-            comment=("(SERVER) ID of group to which this record belongs"),
+            comment="(SERVER) ID of group to which this record belongs",
         ),
         sa.Column(
             "id",
             sa.Integer(),
             nullable=False,
-            comment=("(TASK) Primary key (task ID) on the tablet device"),
+            comment="(TASK) Primary key (task ID) on the tablet device",
         ),
         sa.Column(
             "when_last_modified",
             PendulumDateTimeAsIsoTextColType(length=32),
             nullable=True,
             comment=(
-                "(STANDARD) Date/time this row was last modified on the "
-                "source tablet device (ISO 8601)"
+                "(STANDARD) Date/time this row was last modified on the source"
+                " tablet device (ISO 8601)"
             ),
         ),
         sa.Column(
             "_move_off_tablet",
             sa.Boolean(),
             nullable=True,
-            comment=("(SERVER/TABLET) Record-specific preservation pending?"),
+            comment="(SERVER/TABLET) Record-specific preservation pending?",
         ),
         sa.ForeignKeyConstraint(
             ["_adding_user_id"],
             ["_security_users.id"],
-            name=op.f("fk_pgic__adding_user_id"),
+            name=op.f("fk_ocir__adding_user_id"),
         ),
         sa.ForeignKeyConstraint(
             ["_device_id"],
             ["_security_devices.id"],
-            name=op.f("fk_pgic__device_id"),
+            name=op.f("fk_ocir__device_id"),
             use_alter=True,
         ),
         sa.ForeignKeyConstraint(
             ["_group_id"],
             ["_security_groups.id"],
-            name=op.f("fk_pgic__group_id"),
+            name=op.f("fk_ocir__group_id"),
         ),
         sa.ForeignKeyConstraint(
             ["_manually_erasing_user_id"],
             ["_security_users.id"],
-            name=op.f("fk_pgic__manually_erasing_user_id"),
+            name=op.f("fk_ocir__manually_erasing_user_id"),
         ),
         sa.ForeignKeyConstraint(
             ["_preserving_user_id"],
             ["_security_users.id"],
-            name=op.f("fk_pgic__preserving_user_id"),
+            name=op.f("fk_ocir__preserving_user_id"),
         ),
         sa.ForeignKeyConstraint(
             ["_removing_user_id"],
             ["_security_users.id"],
-            name=op.f("fk_pgic__removing_user_id"),
+            name=op.f("fk_ocir__removing_user_id"),
         ),
-        sa.PrimaryKeyConstraint("_pk", name=op.f("pk_pgic")),
+        sa.PrimaryKeyConstraint("_pk", name=op.f("pk_ocir")),
         mysql_charset="utf8mb4 COLLATE utf8mb4_unicode_ci",
         mysql_engine="InnoDB",
         mysql_row_format="DYNAMIC",
     )
-    with op.batch_alter_table(
-        "pgic", schema=None
-    ) as batch_op:  # creates database indexes to make query doing faster
+    with op.batch_alter_table("ocir", schema=None) as batch_op:
         batch_op.create_index(
-            batch_op.f("ix_pgic__current"), ["_current"], unique=False
+            batch_op.f("ix_ocir__current"), ["_current"], unique=False
         )
         batch_op.create_index(
-            batch_op.f("ix_pgic__device_id"), ["_device_id"], unique=False
+            batch_op.f("ix_ocir__device_id"), ["_device_id"], unique=False
         )
         batch_op.create_index(
-            batch_op.f("ix_pgic__era"), ["_era"], unique=False
+            batch_op.f("ix_ocir__era"), ["_era"], unique=False
         )
         batch_op.create_index(
-            batch_op.f("ix_pgic__group_id"), ["_group_id"], unique=False
+            batch_op.f("ix_ocir__group_id"), ["_group_id"], unique=False
         )
-        batch_op.create_index(batch_op.f("ix_pgic__pk"), ["_pk"], unique=False)
-        batch_op.create_index(batch_op.f("ix_pgic_id"), ["id"], unique=False)
+        batch_op.create_index(batch_op.f("ix_ocir__pk"), ["_pk"], unique=False)
+        batch_op.create_index(batch_op.f("ix_ocir_id"), ["id"], unique=False)
         batch_op.create_index(
-            batch_op.f("ix_pgic_patient_id"), ["patient_id"], unique=False
+            batch_op.f("ix_ocir_patient_id"), ["patient_id"], unique=False
         )
         batch_op.create_index(
-            batch_op.f("ix_pgic_when_last_modified"),
+            batch_op.f("ix_ocir_when_last_modified"),
             ["when_last_modified"],
             unique=False,
         )
 
-    with op.batch_alter_table("pgic", schema=None) as batch_op:
+    with op.batch_alter_table("ocir", schema=None) as batch_op:
         batch_op.create_foreign_key(
-            batch_op.f("fk_pgic__device_id"),
+            batch_op.f("fk_ocir__device_id"),
             "_security_devices",
             ["_device_id"],
             ["id"],
@@ -360,5 +428,5 @@ def upgrade() -> None:  # a lot of columns for metadata beyond PGIC itself
 
 
 # noinspection PyPep8,PyTypeChecker
-def downgrade() -> None:  # to go back to previous versions
-    op.drop_table("pgic")
+def downgrade() -> None:
+    op.drop_table("ocir")

@@ -27,7 +27,7 @@ camcops_server/tasks/cardinal_expdetthreshold.py
 
 import math
 import logging
-from typing import List, Optional, Tuple, Type
+from typing import Optional, Tuple, Type
 
 from cardinal_pythonlib.maths_numpy import inv_logistic, logistic
 import cardinal_pythonlib.rnc_web as ws
@@ -255,12 +255,17 @@ class CardinalExpDetThreshold(TaskHasPatientMixin, Task):  # type: ignore[misc]
     )
 
     # Relationships
+
+    # TODO: pyflakes not longer supports legacy type comments but if we update
+    # these to PEP 526 style. SQLAlchemy will use the type information for
+    # Annotated Declarative Table form and that is currently broken for
+    # relationships.
     trials = ancillary_relationship(  # type: ignore[assignment]
         parent_class_name="CardinalExpDetThreshold",
         ancillary_class_name="CardinalExpDetThresholdTrial",
         ancillary_fk_to_parent_attr_name="cardinal_expdetthreshold_id",
         ancillary_order_by_attr_name="trial",
-    )  # type: List[CardinalExpDetThresholdTrial]
+    )  # type: list[CardinalExpDetThresholdTrial]
 
     @staticmethod
     def longname(req: "CamcopsRequest") -> str:
@@ -576,10 +581,14 @@ class CardinalExpDetThreshold(TaskHasPatientMixin, Task):  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKCONFIG}">
                 <tr>
-                    <th width="50%">Configuration variable</th>
-                    <th width="50%">Value</th>
+                    <colgroup>
+                        <col class="cardinal-expdetthreshold-configuration-col" />
+                        <col class="cardinal-expdetthreshold-value-col" />
+                    </colgroup>
+                    <th>Configuration variable</th>
+                    <th>Value</th>
                 </tr>
-        """
+        """  # noqa: E501
         h += tr_qa("Modality", modality)
         h += tr_qa("Target number", self.target_number)
         h += tr_qa("Background filename", ws.webify(self.background_filename))
@@ -607,7 +616,14 @@ class CardinalExpDetThreshold(TaskHasPatientMixin, Task):  # type: ignore[misc]
         h += f"""
             </table>
             <table class="{CssClass.TASKDETAIL}">
-                <tr><th width="50%">Measure</th><th width="50%">Value</th></tr>
+                <tr>
+                    <colgroup>
+                        <col class="cardinal-expdetthreshold-measure-col" />
+                        <col class="cardinal-expdetthreshold-value-col" />
+                    </colgroup>
+                    <th>Measure</th>
+                    <th>Value</th>
+                </tr>
         """
         h += tr_qa("Finished?", get_yes_no_none(req, self.finished))
         h += tr_qa("Logistic intercept", ws.number_to_dp(self.intercept, DP))

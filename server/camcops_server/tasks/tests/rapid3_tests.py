@@ -23,13 +23,14 @@ camcops_server/tasks/tests/rapid3_tests.py
 
 ===============================================================================
 
+**Test Routine Assessment of Patient Index Data (RAPID 3) task.**
+
 """
 
 from unittest import mock
 import unittest
 
 from camcops_server.tasks.rapid3 import Rapid3
-
 
 # =============================================================================
 # Unit tests

@@ -57,7 +57,6 @@ from camcops_server.cc_modules.cc_task import (
 )
 from camcops_server.cc_modules.cc_text import SS
 
-
 # =============================================================================
 # Icd10Schizotypal
 # =============================================================================
@@ -197,8 +196,12 @@ class Icd10Schizotypal(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="80%">Question</th>
-                    <th width="20%">Answer</th>
+                    <colgroup>
+                        <col class="icd10schizotypal-question-col" />
+                        <col class="icd10schizotypal-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer</th>
                 </tr>
                 {q_a}
             </table>

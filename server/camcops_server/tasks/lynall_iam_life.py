@@ -27,7 +27,7 @@ camcops_server/tasks/lynall_iam_life.py
 
 """
 
-from typing import Any, List, Type
+from typing import Any, Type
 
 from sqlalchemy.sql.sqltypes import Integer
 
@@ -42,7 +42,6 @@ from camcops_server.cc_modules.cc_sqla_coltypes import (
     ZERO_TO_100_CHECKER,
 )
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
-
 
 # =============================================================================
 # LynallIamLifeEvents
@@ -206,7 +205,7 @@ class LynallIamLifeEvents(  # type: ignore[misc]
             2: self.wxstring(req, "severity_a2"),
             1: self.wxstring(req, "severity_a1"),
         }
-        q_a = []  # type: List[str]
+        q_a: list[str] = []
         for q in range(1, N_QUESTIONS + 1):
             fieldname_main = qfieldname_main(q)
             q_main = self.wxstring(req, fieldname_main)
@@ -235,16 +234,14 @@ class LynallIamLifeEvents(  # type: ignore[misc]
             else:
                 a_severity = ""
                 a_frequency = ""
-            q_a.append(
-                f"""
+            q_a.append(f"""
                 <tr>
                     <td>{q_main}</td>
                     <td>{a_main}</td>
                     <td>{a_severity}</td>
                     <td>{a_frequency}</td>
                 </tr>
-            """
-            )
+            """)
         return f"""
             <div class="{CssClass.SUMMARY}">
                 <table class="{CssClass.SUMMARY}">
@@ -262,10 +259,16 @@ class LynallIamLifeEvents(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="40%">Question</th>
-                    <th width="20%">Experienced</th>
-                    <th width="20%">Severity</th>
-                    <th width="20%">Frequency</th>
+                    <colgroup>
+                        <col class="lynall-iam-life-question-col" />
+                        <col class="lynall-iam-life-experienced-col" />
+                        <col class="lynall-iam-life-severity-col" />
+                        <col class="lynall-iam-life-frequency-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Experienced</th>
+                    <th>Severity</th>
+                    <th>Frequency</th>
                 </tr>
                 {"".join(q_a)}
             </table>

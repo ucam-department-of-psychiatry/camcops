@@ -42,7 +42,6 @@ from camcops_server.cc_modules.cc_request import CamcopsRequest
 from camcops_server.cc_modules.cc_summaryelement import SummaryElement
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
 
-
 # =============================================================================
 # MAAS
 # =============================================================================
@@ -253,8 +252,12 @@ class Maas(TaskHasPatientMixin, Task):  # type: ignore[misc]
           </div>
           <table class="{CssClass.TASKDETAIL}">
             <tr>
-              <th width="60%">Question</th>
-              <th width="40%">Answer</th>
+                <colgroup>
+                    <col class="maas-question-col" />
+                    <col class="maas-answer-col" />
+                </colgroup>
+              <th>Question</th>
+              <th>Answer</th>
             </tr>
             {q_a}
           </table>

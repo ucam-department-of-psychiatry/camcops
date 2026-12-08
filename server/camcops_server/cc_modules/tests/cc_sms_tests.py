@@ -23,6 +23,8 @@ camcops_server/cc_modules/tests/cc_sms_tests.py
 
 ===============================================================================
 
+**Test sending SMS via supported backends.**
+
 """
 
 import logging
@@ -36,7 +38,6 @@ from camcops_server.cc_modules.cc_sms import (
     KapowSmsBackend,
     TwilioSmsBackend,
 )
-
 
 TEST_MESSAGE = "Test Message"
 # https://www.ofcom.org.uk/phones-telecoms-and-internet/information-for-industry/numbering/numbers-for-drama  # noqa: E501

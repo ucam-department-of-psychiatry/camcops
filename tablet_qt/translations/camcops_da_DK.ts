@@ -181,7 +181,7 @@
 <context>
     <name>AffectiveMenu</name>
     <message>
-        <location filename="../menu/affectivemenu.cpp" line="+61"/>
+        <location filename="../menu/affectivemenu.cpp" line="+62"/>
         <source>Affective (mood and anxiety) disorders</source>
         <translation>Affektive (humør og angst) lidelser</translation>
     </message>
@@ -231,14 +231,27 @@
 <context>
     <name>Aq</name>
     <message>
-        <location filename="../tasks/aq.cpp" line="+93"/>
-        <source>Adult Autism Spectrum Quotient</source>
-        <translation>Adult Autism Spectrum Quotient [voksen autismespektrum kvotienten]</translation>
+        <location filename="../tasks/aq.cpp" line="+88"/>
+        <source>Autism Spectrum Quotient (Adult)</source>
+        <translation>Autism Spectrum Quotient (Adult) [voksen autismespektrum kvotienten]</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>A 50-item self-report measure used to assess traits of autism in adults and adolescents aged 16 years and over.</source>
         <translation>En selvrapporteringsmåling på 50 punkter, der bruges til at vurdere træk ved autisme hos voksne og unge i alderen 16 år og derover.</translation>
+    </message>
+</context>
+<context>
+    <name>Aq10</name>
+    <message>
+        <location filename="../tasks/aq10.cpp" line="+71"/>
+        <source>Autism Spectrum Quotient – 10 items (Adult)</source>
+        <translation>Autism Spectrum Quotient – 10 items (Adult) [voksen autismespektrum kvotienten – ​​10 elementer]</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A 10-item self-administered &quot;red flag&quot; instrument to help frontline health professions decide whether to make a referral for a full diagnostic assessment for an autism spectrum condition (ASC) in adults.</source>
+        <translation>En kort henvisningsguide for voksne med mistanke om autismespektrumforstyrrelse.</translation>
     </message>
 </context>
 <context>
@@ -449,7 +462,7 @@
 <context>
     <name>CamcopsApp</name>
     <message>
-        <location filename="../core/camcopsapp.cpp" line="+898"/>
+        <location filename="../core/camcopsapp.cpp" line="+912"/>
         <source>Configuring internal database</source>
         <translation>Konfiguration af intern database</translation>
     </message>
@@ -514,13 +527,13 @@
         <translation>Ja, upload</translation>
     </message>
     <message>
-        <location line="-1986"/>
-        <location line="+1987"/>
+        <location line="-2000"/>
+        <location line="+2001"/>
         <source>No, cancel</source>
         <translation>Nej, annuller</translation>
     </message>
     <message>
-        <location line="-2171"/>
+        <location line="-2185"/>
         <source>You did not select how you would like to use CamCOPS</source>
         <translation>Du valgte ikke, hvordan du vil bruge CamCOPS</translation>
     </message>
@@ -565,7 +578,7 @@
         <translation>Opdaterer opgaveskemaer...</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>There was a problem with your registration.</source>
         <translation>Der var et problem med din registrering.</translation>
     </message>
@@ -588,7 +601,7 @@ Har du forbindelse til internettet?
 Angav du den korrekte CamCOPS-serverplacering?</translation>
     </message>
     <message>
-        <location line="+158"/>
+        <location line="+170"/>
         <source>Error</source>
         <translation>Fejl</translation>
     </message>
@@ -725,7 +738,7 @@ på grund af denne fejl:
         <translation>JEG ER IKKE ENIG</translation>
     </message>
     <message>
-        <location line="-3221"/>
+        <location line="-3235"/>
         <source>OK. Goodbye.</source>
         <translation>Okay. Farvel.</translation>
     </message>
@@ -735,7 +748,7 @@ på grund af denne fejl:
         <translation>Du nægtede betingelserne.</translation>
     </message>
     <message>
-        <location line="+1180"/>
+        <location line="+1194"/>
         <source>You entered an incorrect password. Try again?&lt;br&gt;&lt;br&gt;Answer &lt;b&gt;%1&lt;/b&gt; to enter your password again.&lt;br&gt;Answer &lt;b&gt;%2&lt;/b&gt; if you can&apos;t remember your password.</source>
         <extracomment>%1 and %2 are Yes and No respectively i.e. the dialog button labels</extracomment>
         <translation>Du har indtastet en forkert adgangskode. Prøv igen??&lt;br&gt;&lt;br&gt;Svar &lt;b&gt;%1&lt;/b&gt; for at indtaste din adgangskode igen.&lt;br&gt;Svar &lt;b&gt;%2&lt;/b&gt; hvis du ikke kan huske din adgangskode.</translation>
@@ -1450,6 +1463,14 @@ Flyt venligst, når det er muligt; dette reducerer mængden af patientidentifice
         <location filename="../taskchains/cpftadulteatingdisorderscoiinanchain.cpp" line="+46"/>
         <source>COIIN-AN</source>
         <translation>COIIN-AN</translation>
+    </message>
+</context>
+<context>
+    <name>CpftAdultEatingDisordersS3ClinicalAdmissionsChain</name>
+    <message>
+        <location filename="../taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.cpp" line="+48"/>
+        <source>S3 Clinical (Admissions)</source>
+        <translation>S3 Klinisk (Indlæggelser)</translation>
     </message>
 </context>
 <context>
@@ -2461,6 +2482,19 @@ enig</translation>
         <location line="+5"/>
         <source>31-item interviewer-administered questionnaire answered by a caregiver.</source>
         <translation>31-emne spørgeskema, administreret af en interviewer, svaret af en omsorgsperson.</translation>
+    </message>
+</context>
+<context>
+    <name>Ders</name>
+    <message>
+        <location filename="../tasks/ders.cpp" line="+96"/>
+        <source>Difficulties in Emotion Regulation Scale</source>
+        <translation>Difficulties in Emotion Regulation Scale [Skala for vanskeligheder med følelsesregulering]</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A 36-item, self-report measure developed to assess clinically relevant difficulties in emotion regulation.</source>
+        <translation>Et selvrapporteringsinstrument med 36 punkter, udviklet til at vurdere klinisk relevante vanskeligheder med følelsesregulering.</translation>
     </message>
 </context>
 <context>
@@ -4375,7 +4409,7 @@ enig</translation>
 <context>
     <name>NeurodiversityMenu</name>
     <message>
-        <location filename="../menu/neurodiversitymenu.cpp" line="+49"/>
+        <location filename="../menu/neurodiversitymenu.cpp" line="+50"/>
         <source>Neurodiversity</source>
         <translation>Neurodiversitet</translation>
     </message>
@@ -4391,6 +4425,19 @@ enig</translation>
         <location line="+5"/>
         <source>12-item carer-rated scale for use in dementia.</source>
         <translation>12-vare omsorgsgiver-rated skala til brug i demens.</translation>
+    </message>
+</context>
+<context>
+    <name>Ocir</name>
+    <message>
+        <location filename="../tasks/ocir.cpp" line="+83"/>
+        <source>Obsessive-Compulsive Inventory</source>
+        <translation>Obsessive-Compulsive Inventory [Obsessiv Kompulsiv Inventar]</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>An 18-item self-report measure to assess symptoms of obsessive–compulsive disorder (OCD).</source>
+        <translation>Et selvrapporteringsinstrument med 18 punkter til vurdering af symptomer på obsessiv-kompulsiv lidelse.</translation>
     </message>
 </context>
 <context>
@@ -5566,7 +5613,7 @@ enig</translation>
 <context>
     <name>SetMenuCpftAdultEatingDisorders</name>
     <message>
-        <location filename="../menu/setmenucpftadulteatingdisorders.cpp" line="+56"/>
+        <location filename="../menu/setmenucpftadulteatingdisorders.cpp" line="+60"/>
         <source>CPFT Adult Eating Disorders Service</source>
         <translation>CPFT Voksen Spiseforstyrrelser Service</translation>
     </message>
@@ -5581,7 +5628,7 @@ enig</translation>
         <translation>Opgavekæder</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Generic measures</source>
         <translation>Generiske foranstaltninger</translation>
     </message>
@@ -5591,7 +5638,7 @@ enig</translation>
         <translation>Særlige betingelser</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+12"/>
         <source>Treatment/care</source>
         <translation>Behandling/pleje</translation>
     </message>

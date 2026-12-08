@@ -23,6 +23,8 @@ camcops_server/cc_modules/tests/cc_taskcollection_tests.py
 
 ===============================================================================
 
+**Test classes to fetch tasks from the database as efficiently as possible.**
+
 """
 
 from kombu.serialization import dumps, loads
@@ -33,7 +35,6 @@ from camcops_server.cc_modules.cc_taskcollection import (
 
 from camcops_server.cc_modules.cc_taskfilter import TaskFilter
 from camcops_server.cc_modules.cc_unittest import BasicDatabaseTestCase
-
 
 # =============================================================================
 # Unit tests

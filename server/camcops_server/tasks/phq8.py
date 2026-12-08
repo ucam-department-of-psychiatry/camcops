@@ -26,7 +26,7 @@ camcops_server/tasks/phq8.py
 """
 
 import logging
-from typing import Any, cast, Dict, List, Type
+from typing import Any, cast, List, Type
 
 from cardinal_pythonlib.stringfunc import strseq
 from sqlalchemy.sql.sqltypes import Boolean, Integer
@@ -277,8 +277,12 @@ class Phq8(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="60%">Question</th>
-                    <th width="40%">Answer</th>
+                    <colgroup>
+                        <col class="phq8-question-col" />
+                        <col class="phq8-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer</th>
                 </tr>
                 {q_a}
             </table>
@@ -332,7 +336,7 @@ class Phq8(  # type: ignore[misc]
     ) -> List[FHIRAnsweredQuestion]:
         items = []  # type: List[FHIRAnsweredQuestion]
 
-        answer_options = {}  # type: Dict[int, str]
+        answer_options: dict[int, str] = {}
         for index in range(4):
             answer_options[index] = self.wxstring(req, f"a{index}")
         for q_field in self.QUESTIONS:

@@ -25,6 +25,7 @@
 #include "tasks/apeqcpftperinatal.h"
 #include "tasks/apeqpt.h"
 #include "tasks/aq.h"
+#include "tasks/aq10.h"
 #include "tasks/asdas.h"
 #include "tasks/audit.h"
 #include "tasks/auditc.h"
@@ -67,6 +68,7 @@
 #include "tasks/demoquestionnaire.h"
 #include "tasks/demqol.h"
 #include "tasks/demqolproxy.h"
+#include "tasks/ders.h"
 #include "tasks/diagnosisicd10.h"
 #include "tasks/diagnosisicd9cm.h"
 #include "tasks/distressthermometer.h"
@@ -122,6 +124,7 @@
 #include "tasks/moca.h"
 #include "tasks/nart.h"
 #include "tasks/npiq.h"
+#include "tasks/ocir.h"
 #include "tasks/ors.h"
 #include "tasks/panss.h"
 #include "tasks/paradise24.h"
@@ -170,6 +173,7 @@ void InitTasks(TaskFactory& factory)
     initializeAPEQCPFTPerinatal(factory);
     initializeApeqpt(factory);
     initializeAq(factory);
+    initializeAq10(factory);
     initializeAsdas(factory);
     initializeAudit(factory);
     initializeAuditC(factory);
@@ -215,6 +219,7 @@ void InitTasks(TaskFactory& factory)
     initializeDemoQuestionnaire(factory);
     initializeDemqol(factory);
     initializeDemqolProxy(factory);
+    initializeDers(factory);
     initializeDiagnosisIcd9CM(factory);
     initializeDiagnosisIcd10(factory);
     initializeDistressThermometer(factory);
@@ -280,6 +285,7 @@ void InitTasks(TaskFactory& factory)
     initializeNart(factory);
     initializeNpiQ(factory);
 
+    initializeOcir(factory);
     initializeOrs(factory);
 
     initializePanss(factory);

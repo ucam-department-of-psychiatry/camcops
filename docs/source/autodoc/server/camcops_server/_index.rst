@@ -119,7 +119,10 @@ server/camcops_server
     alembic/versions/0085_aq.py.rst
     alembic/versions/0086_hamd_specific_comments.py.rst
     alembic/versions/0087_empsa.py.rst
-    alembic/versions/0088_pgic.py.rst
+    alembic/versions/0088_aq10.py.rst
+    alembic/versions/0089_ocir.py.rst
+    alembic/versions/0090_ders.py.rst
+    alembic/versions/0091_pgic.py.rst
     camcops_server.py.rst
     camcops_server_core.py.rst
     camcops_server_meta.py.rst
@@ -229,6 +232,7 @@ server/camcops_server
     cc_modules/tests/cc_hl7_tests.py.rst
     cc_modules/tests/cc_patient_tests.py.rst
     cc_modules/tests/cc_patientidnum_tests.py.rst
+    cc_modules/tests/cc_pdf_tests.py.rst
     cc_modules/tests/cc_policy_tests.py.rst
     cc_modules/tests/cc_proquint_tests.py.rst
     cc_modules/tests/cc_pyramid_tests.py.rst
@@ -253,7 +257,6 @@ server/camcops_server
     cc_modules/tests/merge_db_tests.py.rst
     cc_modules/tests/webview_tests.py.rst
     cc_modules/webview.py.rst
-    conftest.py.rst
     extra_string_templates/BLANK_TEMPLATE.xml.rst
     extra_string_templates/asdas_TEMPLATE.xml.rst
     extra_string_templates/badls_TEMPLATE.xml.rst
@@ -263,6 +266,7 @@ server/camcops_server
     extra_string_templates/ctqsf_TEMPLATE.xml.rst
     extra_string_templates/dad_TEMPLATE.xml.rst
     extra_string_templates/das28_TEMPLATE.xml.rst
+    extra_string_templates/ders_TEMPLATE.xml.rst
     extra_string_templates/edeq_TEMPLATE.xml.rst
     extra_string_templates/epds_TEMPLATE.xml.rst
     extra_string_templates/eq5d5l_TEMPLATE.xml.rst
@@ -275,6 +279,7 @@ server/camcops_server
     extra_string_templates/lynall_iam_life_TEMPLATE.xml.rst
     extra_string_templates/moca_TEMPLATE.xml.rst
     extra_string_templates/npiq_TEMPLATE.xml.rst
+    extra_string_templates/ocir_TEMPLATE.xml.rst
     extra_string_templates/ors_TEMPLATE.xml.rst
     extra_string_templates/pdss_TEMPLATE.xml.rst
     extra_string_templates/rapid3_TEMPLATE.xml.rst
@@ -290,6 +295,7 @@ server/camcops_server
     extra_strings/apeq_cpft_perinatal.xml.rst
     extra_strings/apeqpt.xml.rst
     extra_strings/aq.xml.rst
+    extra_strings/aq10.xml.rst
     extra_strings/audit.xml.rst
     extra_strings/bmi.xml.rst
     extra_strings/bprs.xml.rst
@@ -375,6 +381,8 @@ server/camcops_server
     tasks/apeq_cpft_perinatal.py.rst
     tasks/apeqpt.py.rst
     tasks/aq.py.rst
+    tasks/aq10.py.rst
+    tasks/aqcommon.py.rst
     tasks/asdas.py.rst
     tasks/audit.py.rst
     tasks/badls.py.rst
@@ -412,6 +420,7 @@ server/camcops_server
     tasks/deakin_s1_healthreview.py.rst
     tasks/demoquestionnaire.py.rst
     tasks/demqol.py.rst
+    tasks/ders.py.rst
     tasks/diagnosis.py.rst
     tasks/distressthermometer.py.rst
     tasks/edeq.py.rst
@@ -461,6 +470,7 @@ server/camcops_server
     tasks/moca.py.rst
     tasks/nart.py.rst
     tasks/npiq.py.rst
+    tasks/ocir.py.rst
     tasks/ors.py.rst
     tasks/panss.py.rst
     tasks/paradise24.py.rst
@@ -489,6 +499,7 @@ server/camcops_server
     tasks/srs.py.rst
     tasks/suppsp.py.rst
     tasks/tests/apeq_cpft_perinatal_tests.py.rst
+    tasks/tests/aq10_tests.py.rst
     tasks/tests/aq_tests.py.rst
     tasks/tests/basdai_tests.py.rst
     tasks/tests/bmi_tests.py.rst
@@ -496,11 +507,13 @@ server/camcops_server
     tasks/tests/core10_tests.py.rst
     tasks/tests/cpft_covid_medical_tests.py.rst
     tasks/tests/cpft_research_preferences_tests.py.rst
+    tasks/tests/ders_tests.py.rst
     tasks/tests/diagnosis_tests.py.rst
     tasks/tests/edeq_tests.py.rst
     tasks/tests/empsa_tests.py.rst
     tasks/tests/factories.py.rst
     tasks/tests/maas_tests.py.rst
+    tasks/tests/ocir_tests.py.rst
     tasks/tests/paradise24_tests.py.rst
     tasks/tests/perinatalpoem_tests.py.rst
     tasks/tests/rapid3_tests.py.rst
@@ -666,4 +679,3 @@ server/camcops_server
     tools/fetch_snomed_codes.py.rst
     tools/generate_task_factories.py.rst
     tools/print_latest_github_version.py.rst
-    tools/run_server_self_tests.py.rst

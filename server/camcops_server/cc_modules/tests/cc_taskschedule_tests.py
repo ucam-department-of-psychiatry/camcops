@@ -23,6 +23,8 @@ camcops_server/cc_modules/tests/cc_taskschedule_tests.py
 
 ===============================================================================
 
+Test support for a schedule of tasks to be completed in Single User Mode.
+
 """
 
 from urllib.parse import parse_qs, urlsplit
@@ -45,7 +47,6 @@ from camcops_server.cc_modules.cc_testfactories import (
     TaskScheduleItemFactory,
 )
 from camcops_server.cc_modules.cc_unittest import DemoRequestTestCase
-
 
 # =============================================================================
 # Unit tests
@@ -183,7 +184,7 @@ class PatientTaskScheduleTests(DemoRequestTestCase):
         pts = PatientTaskScheduleFactory(task_schedule=schedule)
 
         url = pts.email_body(self.req)
-        (scheme, netloc, path, query, fragment) = urlsplit(url)
+        scheme, netloc, path, query, fragment = urlsplit(url)
         self.assertEqual(scheme, "https")
         self.assertEqual(netloc, "ucam-department-of-psychiatry.github.io")
         self.assertEqual(path, "/camcops/register")
@@ -202,7 +203,7 @@ class PatientTaskScheduleTests(DemoRequestTestCase):
         pts = PatientTaskScheduleFactory(task_schedule=schedule)
 
         url = pts.email_body(self.req)
-        (scheme, netloc, path, query, fragment) = urlsplit(url)
+        scheme, netloc, path, query, fragment = urlsplit(url)
         self.assertEqual(scheme, "camcops")
         self.assertEqual(netloc, "ucam-department-of-psychiatry.github.io")
         self.assertEqual(path, "/camcops/register")

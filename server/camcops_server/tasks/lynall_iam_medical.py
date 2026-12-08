@@ -25,7 +25,7 @@ camcops_server/tasks/lynall_iam_medical.py
 
 """
 
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, Optional, Union
 
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql.sqltypes import Integer, UnicodeText
@@ -44,7 +44,6 @@ from camcops_server.cc_modules.cc_sqla_coltypes import (
 )
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
 from camcops_server.cc_modules.cc_text import SS
-
 
 # =============================================================================
 # Lynall1MedicalHistory
@@ -380,7 +379,7 @@ class LynallIamMedicalHistory(TaskHasPatientMixin, Task):  # type: ignore[misc]
             req, "q4a_option", 1, self.Q4_N_OPTIONS
         )
         q7a_options = self.make_options_from_xstrings(req, "q7a_option", 0, 1)
-        _q7b_anchors = []  # type: List[str]
+        _q7b_anchors: list[str] = []
         for _o in (1, 10):
             _wxstring = self.wxstring(req, f"q7b_anchor_{_o}")
             _q7b_anchors.append(f"{_o}: {_wxstring}")
@@ -513,8 +512,12 @@ class LynallIamMedicalHistory(TaskHasPatientMixin, Task):  # type: ignore[misc]
           </div>
           <table class="{CssClass.TASKDETAIL}">
             <tr>
-              <th width="60%">{req.sstring(SS.QUESTION)}</th>
-              <th width="40%">{req.sstring(SS.ANSWER)}</th>
+                <colgroup>
+                    <col class="lynall-iam-medical-req-col" />
+                    <col class="lynall-iam-medical-req-col" />
+                </colgroup>
+              <th>{req.sstring(SS.QUESTION)}</th>
+              <th>{req.sstring(SS.ANSWER)}</th>
             </tr>
             {rows_1_to_9}
             <tr class="subheading">

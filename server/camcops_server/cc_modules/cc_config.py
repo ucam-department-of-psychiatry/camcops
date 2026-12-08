@@ -187,7 +187,7 @@ DEFAULT_LINUX_CAMCOPS_EXECUTABLE = os.path.join(
 DEFAULT_LINUX_CAMCOPS_STATIC_DIR = os.path.join(
     DEFAULT_LINUX_CAMCOPS_VENV_DIR,
     "lib",
-    "python3.9",
+    "python3.11",
     "site-packages",
     "camcops_server",
     "static",
@@ -429,8 +429,9 @@ def get_demo_config(for_docker: bool = False) -> str:
 
 {ConfigParamSite.WEBVIEW_LOGLEVEL} = {cd.WEBVIEW_LOGLEVEL_TEXTFORMAT}
 {ConfigParamSite.CLIENT_API_LOGLEVEL} = {cd.CLIENT_API_LOGLEVEL_TEXTFORMAT}
+{ConfigParamSite.FONTTOOLS_LOGLEVEL} = {cd.FONTTOOLS_LOGLEVEL_TEXTFORMAT}
+{ConfigParamSite.WEASYPRINT_LOGLEVEL} = {cd.WEASYPRINT_LOGLEVEL_TEXTFORMAT}
 {ConfigParamSite.ALLOW_INSECURE_COOKIES} = {cd.ALLOW_INSECURE_COOKIES}
-
 
 # =============================================================================
 # Web server options
@@ -1368,7 +1369,7 @@ class CamcopsConfig(object):
         self.plot_fontsize = cd.PLOT_FONTSIZE
 
         self.region_code = _get_str(s, cs.REGION_CODE, cd.REGION_CODE)
-        self.restricted_tasks = {}  # type: Dict[str, List[str]]
+        self.restricted_tasks: dict[str, list[str]] = {}
         # ... maps XML task names to lists of authorized group names
         restricted_tasks = _get_multiline(s, cs.RESTRICTED_TASKS)
         for rt_line in restricted_tasks:
@@ -1435,6 +1436,16 @@ class CamcopsConfig(object):
             parser, s, cs.WEBVIEW_LOGLEVEL, cd.WEBVIEW_LOGLEVEL
         )
         logging.getLogger().setLevel(self.webview_loglevel)  # root logger
+
+        self.fonttools_loglevel = get_config_parameter_loglevel(
+            parser, s, cs.FONTTOOLS_LOGLEVEL, cd.FONTTOOLS_LOGLEVEL
+        )
+        logging.getLogger("fontTools").setLevel(self.fonttools_loglevel)
+        self.weasyprint_loglevel = get_config_parameter_loglevel(
+            parser, s, cs.WEASYPRINT_LOGLEVEL, cd.WEASYPRINT_LOGLEVEL
+        )
+        logging.getLogger("weasyprint").setLevel(self.weasyprint_loglevel)
+
         # ... MUTABLE GLOBAL STATE (if relatively unimportant); todo: fix
         self.wkhtmltopdf_filename = _get_str(s, cs.WKHTMLTOPDF_FILENAME)
 

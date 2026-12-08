@@ -60,7 +60,6 @@ from camcops_server.cc_modules.cc_trackerhelpers import (
     TrackerLabel,
 )
 
-
 # =============================================================================
 # HAM-D
 # =============================================================================
@@ -387,10 +386,10 @@ class Hamd(  # type: ignore[misc]
                 if q == "q16a" or q == "q16b":
                     rangestr = " <sup>range 0–2; ‘3’ not scored</sup>"
                 else:
-                    col = getattr(self.__class__, q)  # type: Column
-                    pvc = col.info[
+                    col: Column = getattr(self.__class__, q)
+                    pvc: PermittedValueChecker = col.info[
                         COLATTR_PERMITTED_VALUE_CHECKER
-                    ]  # type: PermittedValueChecker
+                    ]
                     rangestr = " <sup>range {}–{}</sup>".format(
                         pvc.minimum,
                         pvc.maximum,
@@ -409,8 +408,12 @@ class Hamd(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="40%">Question</th>
-                    <th width="60%">Answer</th>
+                    <colgroup>
+                        <col class="hamd-question-col" />
+                        <col class="hamd-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer</th>
                 </tr>
                 {q_a}
             </table>

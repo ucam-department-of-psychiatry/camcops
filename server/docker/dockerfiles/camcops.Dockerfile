@@ -14,14 +14,14 @@
 # -----------------------------------------------------------------------------
 # - Avoid Alpine Linux?
 #   https://pythonspeed.com/articles/base-image-python-docker-images/
-# - python:3.6-slim-buster? This is a Debian distribution ("buster" is Debian
-#   10). Seems to work fine.
-# - ubuntu:18.04? Requires "apt install python3" or similar? Quite tricky.
+# - python:3.11-slim-bookworm? This is a Debian distribution ("bookworm" is Debian
+#   12). Seems to work fine.
+# - ubuntu? Requires "apt install python3" or similar? Quite tricky.
 #   Also larger.
 
-FROM python:3.9-slim-bullseye
+FROM python:3.11-slim-bookworm
 
-# ... note that "-bullseye" (not "-slim-bullseye") includes some things we need,
+# ... note that "-bookworm" (not "-slim-bookworm") includes some things we need,
 # but is LARGER overall.
 
 # -----------------------------------------------------------------------------
@@ -30,8 +30,14 @@ FROM python:3.9-slim-bullseye
 # https://vsupalov.com/docker-shared-permissions/
 
 ARG USER_ID
-RUN adduser --disabled-password --gecos '' --uid $USER_ID camcops
+ARG GROUP_ID
 
+RUN addgroup --gid $GROUP_ID camcops
+
+# The --no-log-init is necessary to prevent the image ballooning in size
+# when USER_ID is large
+# See https://github.com/moby/moby/issues/5419
+RUN useradd --no-log-init --uid $USER_ID --gid $GROUP_ID camcops
 
 # -----------------------------------------------------------------------------
 # ADD: files to copy
@@ -40,12 +46,14 @@ RUN adduser --disabled-password --gecos '' --uid $USER_ID camcops
 # - The host file spec is relative to the context (and can't go "above" it).
 # - This docker file lives in the "server/docker/dockerfiles" directory within
 #   the CamCOPS source, so we expect Docker to be told (externally -- see e.g.
-#   the Docker Compose file) that the context is a higher directory, "server/".
-#   That is the directory containing "setup.py" and therefore the installation
+#   the Docker Compose file) that the context is the top level project directory.
+#   That is the directory containing "pyproject.toml" and therefore the installation
 #   directory for our Python package.
-# - So in short, here we refer to the context as ".".
 
-ADD . /camcops/src
+
+ADD pyproject.toml /camcops/src/
+ADD MANIFEST.in /camcops/src/
+ADD server /camcops/src/server
 
 
 # -----------------------------------------------------------------------------
@@ -83,7 +91,6 @@ WORKDIR /camcops
 # - libmagickwand-dev: ImageMagick, used by CamCOPS
 # - libmysqlclient-dev: for MySQL access (needed by Python mysqlclient package)
 #   ... replaced by libmariadb-dev in Debian 11
-# - wget: for fetching other stuff! See below.
 # - wait-for-it: wait for a host/TCP port (to synchronize containers)
 #
 # Not now needed:
@@ -93,26 +100,6 @@ WORKDIR /camcops
 # - python3-dev: some Python packages require it
 #   ... seems to be present anyway
 #
-# Also, install wkhtmltopdf in a different way, as above.
-#
-# - wkhtmltopdf is required by CamCOPS for PDF generation. However, the Debian
-#   version (0.12.5) is NOT the "patched Qt" edition, so we have to do that
-#   more "manually". See
-#   - https://wkhtmltopdf.org/downloads.html
-#   - https://stackoverflow.com/questions/38262173/how-to-correctly-install-wkhtmltopdf-on-debian-64-bit
-#   EXCEPT that although the Debian version says:
-#
-#   Reduced Functionality:
-#     This version of wkhtmltopdf has been compiled against a version of QT without
-#     the wkhtmltopdf patches. Therefore some features are missing, if you need
-#     these features please use the static version.
-#     Currently the list of features only supported with patch QT includes:
-#    - Printing more than one HTML document into a PDF file.
-#    - Running without an X11 server.
-#
-#   ... it does actually run without an X11 server.
-#   However, it doesn't add headers/footers to PDFs. So, we need the "patched
-#   Qt" version still -- and hence wget, gdebi, etc.
 #
 # Then
 #
@@ -139,21 +126,12 @@ RUN echo "- Updating package information..." \
     && apt-get install -y --no-install-recommends \
         gcc \
         g++ \
-        gdebi \
         git \
-        wget \
         \
         wait-for-it \
         \
         libmagickwand-dev \
         libmariadb-dev \
-    && echo "- wkhtmltopdf: Fetching wkhtmltopdf with patched Qt..." \
-    && wget -O /tmp/wkhtmltopdf.deb \
-        https://github.com/wkhtmltopdf/wkhtmltopdf/releases/download/0.12.5/wkhtmltox_0.12.5-1.stretch_amd64.deb \
-    && echo "- wkhtmltopdf: Installing wkhtmltopdf..." \
-    && gdebi --non-interactive /tmp/wkhtmltopdf.deb \
-    && echo "- wkhtmltopdf: Cleaning up..." \
-    && rm /tmp/wkhtmltopdf.deb \
     && echo "- Creating Python 3 virtual environment..." \
     && python3 -m venv /camcops/venv \
     && echo "- Upgrading pip within virtual environment..." \
@@ -173,9 +151,7 @@ RUN echo "- Updating package information..." \
     && echo "- Removing OS packages used only for the installation..." \
     && apt-get purge -y \
         gcc \
-        gdebi \
         git \
-        wget \
     && apt-get autoremove -y \
     && echo "- Cleaning up..." \
     && rm -rf /var/lib/apt/lists/* \
@@ -187,8 +163,7 @@ RUN echo "- Updating package information..." \
 # -----------------------------------------------------------------------------
 # We'll do this via docker-compose instead.
 
-# EXPOSE 8000
-
+ENTRYPOINT ["/camcops/src/server/docker/dockerfiles/docker-entrypoint.sh"]
 
 # -----------------------------------------------------------------------------
 # CMD: run the foreground task whose lifetime determines the container
@@ -196,8 +171,5 @@ RUN echo "- Updating package information..." \
 # -----------------------------------------------------------------------------
 # Note: can be (and is) overridden by the "command" option in a docker-compose
 # file.
-
-# CMD ["/camcops/venv/bin/camcops_server" , "serve_gunicorn"]
-# CMD ["/bin/bash"]
 
 USER camcops

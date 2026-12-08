@@ -27,7 +27,7 @@ camcops_server/tasks/apeqpt.py
 
 """
 
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 from pendulum import DateTime as Pendulum
 from sqlalchemy.orm import Mapped
@@ -50,7 +50,6 @@ from camcops_server.cc_modules.cc_sqla_coltypes import (
 )
 from camcops_server.cc_modules.cc_summaryelement import SummaryElement
 from camcops_server.cc_modules.cc_task import get_from_dict, Task
-
 
 # =============================================================================
 # APEQPT
@@ -166,8 +165,12 @@ class Apeqpt(Task):
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="60%">Question</th>
-                    <th width="40%">Answer</th>
+                    <colgroup>
+                        <col class="apeqpt-question-col" />
+                        <col class="apeqpt-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer</th>
                 </tr>
                 {q_a}
             </table>
@@ -178,7 +181,7 @@ class Apeqpt(Task):
     ) -> List[FHIRAnsweredQuestion]:
         items = []  # type: List[FHIRAnsweredQuestion]
 
-        yes_no_options = {}  # type: Dict[int, str]
+        yes_no_options: dict[int, str] = {}
         for index in range(2):
             yes_no_options[index] = self.wxstring(req, f"a{index}_choice")
         items.append(
@@ -215,7 +218,7 @@ class Apeqpt(Task):
             )
         )
 
-        satisfaction_options = {}  # type: Dict[int, str]
+        satisfaction_options: dict[int, str] = {}
         for index in range(5):
             satisfaction_options[index] = self.wxstring(
                 req, f"a{index}_satisfaction"

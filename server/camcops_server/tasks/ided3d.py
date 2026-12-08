@@ -25,7 +25,7 @@ camcops_server/tasks/ided3d.py
 
 """
 
-from typing import Any, List, Optional, Type
+from typing import Any, Optional, Type
 
 import cardinal_pythonlib.rnc_web as ws
 from pendulum import DateTime as Pendulum
@@ -54,7 +54,6 @@ from camcops_server.cc_modules.cc_sqla_coltypes import (
 from camcops_server.cc_modules.cc_sqlalchemy import Base
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
 from camcops_server.cc_modules.cc_text import SS
-
 
 # =============================================================================
 # Helper functions
@@ -425,18 +424,23 @@ class IDED3D(TaskHasPatientMixin, Task):  # type: ignore[misc]
     )
 
     # Relationships
+
+    # TODO: pyflakes not longer supports legacy type comments but if we update
+    # these to PEP 526 style. SQLAlchemy will use the type information for
+    # Annotated Declarative Table form and that is currently broken for
+    # relationships.
     trials = ancillary_relationship(  # type: ignore[assignment]
         parent_class_name="IDED3D",
         ancillary_class_name="IDED3DTrial",
         ancillary_fk_to_parent_attr_name="ided3d_id",
         ancillary_order_by_attr_name="trial",
-    )  # type: List[IDED3DTrial]
+    )  # type: list[IDED3DTrial]
     stages = ancillary_relationship(  # type: ignore[assignment]
         parent_class_name="IDED3D",
         ancillary_class_name="IDED3DStage",
         ancillary_fk_to_parent_attr_name="ided3d_id",
         ancillary_order_by_attr_name="stage",
-    )  # type: List[IDED3DStage]
+    )  # type: list[IDED3DStage]
 
     @staticmethod
     def longname(req: "CamcopsRequest") -> str:
@@ -477,8 +481,12 @@ class IDED3D(TaskHasPatientMixin, Task):  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKCONFIG}">
                 <tr>
-                    <th width="50%">Configuration variable</th>
-                    <th width="50%">Value</th>
+                    <colgroup>
+                        <col class="ided3d-configuration-col" />
+                        <col class="ided3d-value-col" />
+                    </colgroup>
+                    <th>Configuration variable</th>
+                    <th>Value</th>
                 </tr>
         """
         h += tr_qa(self.wxstring(req, "last_stage"), self.last_stage)
@@ -518,7 +526,14 @@ class IDED3D(TaskHasPatientMixin, Task):  # type: ignore[misc]
         h += f"""
             </table>
             <table class="{CssClass.TASKDETAIL}">
-                <tr><th width="50%">Measure</th><th width="50%">Value</th></tr>
+                <tr>
+                    <colgroup>
+                        <col class="ided3d-measure-col" />
+                        <col class="ided3d-value-col" />
+                    </colgroup>
+                    <th>Measure</th>
+                    <th>Value</th>
+                </tr>
         """
         h += tr_qa("Aborted?", get_yes_no_none(req, self.aborted))
         h += tr_qa("Finished?", get_yes_no_none(req, self.finished))

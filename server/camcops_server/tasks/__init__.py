@@ -30,6 +30,7 @@ from camcops_server.tasks.aims import Aims
 from camcops_server.tasks.apeq_cpft_perinatal import APEQCPFTPerinatal
 from camcops_server.tasks.apeqpt import Apeqpt
 from camcops_server.tasks.aq import Aq
+from camcops_server.tasks.aq10 import Aq10
 from camcops_server.tasks.asdas import Asdas
 from camcops_server.tasks.audit import Audit, AuditC
 
@@ -81,6 +82,7 @@ from camcops_server.tasks.dast import Dast
 from camcops_server.tasks.deakin_s1_healthreview import DeakinS1HealthReview
 from camcops_server.tasks.demoquestionnaire import DemoQuestionnaire
 from camcops_server.tasks.demqol import Demqol
+from camcops_server.tasks.ders import Ders
 from camcops_server.tasks.diagnosis import DiagnosisIcd9CM, DiagnosisIcd10
 from camcops_server.tasks.distressthermometer import DistressThermometer
 
@@ -145,6 +147,7 @@ from camcops_server.tasks.moca import Moca
 from camcops_server.tasks.nart import Nart
 from camcops_server.tasks.npiq import NpiQ
 
+from camcops_server.tasks.ocir import Ocir
 from camcops_server.tasks.ors import Ors
 
 from camcops_server.tasks.panss import Panss

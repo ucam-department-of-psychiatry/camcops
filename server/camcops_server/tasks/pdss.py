@@ -44,7 +44,6 @@ from camcops_server.cc_modules.cc_summaryelement import SummaryElement
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
 from camcops_server.cc_modules.cc_trackerhelpers import TrackerInfo
 
-
 # =============================================================================
 # PDSS
 # =============================================================================
@@ -165,8 +164,12 @@ class Pdss(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="60%">Question</th>
-                    <th width="40%">Answer ({qmin}–{qmax})</th>
+                    <colgroup>
+                        <col class="pdss-question-col" />
+                        <col class="pdss-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer ({qmin}–{qmax})</th>
                 </tr>
         """.format(
             CssClass=CssClass,
@@ -189,12 +192,9 @@ class Pdss(  # type: ignore[misc]
                 else None
             )
             h += tr(qtext, answer(atext))
-        h += (
-            """
+        h += """
             </table>
-        """
-            + DATA_COLLECTION_UNLESS_UPGRADED_DIV
-        )
+        """ + DATA_COLLECTION_UNLESS_UPGRADED_DIV
         return h
 
     def get_snomed_codes(self, req: CamcopsRequest) -> List[SnomedExpression]:

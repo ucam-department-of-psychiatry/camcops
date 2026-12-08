@@ -40,6 +40,7 @@ All tasks
     apeqpt.rst
     apeq_cpft_perinatal.rst
     aq.rst
+    aq10.rst
     asdas.rst
     audit.rst
     badls.rst
@@ -75,6 +76,7 @@ All tasks
     deakin_s1_healthreview.rst
     demoquestionnaire.rst
     demqol.rst
+    ders.rst
     distressthermometer.rst
     edeq.rst
     elixhauserci.rst
@@ -115,6 +117,7 @@ All tasks
     moca.rst
     nart.rst
     npiq.rst
+    ocir.rst
     ors.rst
     panss.rst
     paradise24.rst

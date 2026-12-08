@@ -461,18 +461,23 @@ class CardinalExpectationDetection(TaskHasPatientMixin, Task):  # type: ignore[m
     )
 
     # Relationships
+
+    # TODO: pyflakes not longer supports legacy type comments but if we update
+    # these to PEP 526 style. SQLAlchemy will use the type information for
+    # Annotated Declarative Table form and that is currently broken for
+    # relationships.
     trials = ancillary_relationship(  # type: ignore[assignment]
         parent_class_name="CardinalExpectationDetection",
         ancillary_class_name="ExpDetTrial",
         ancillary_fk_to_parent_attr_name="cardinal_expdet_id",
         ancillary_order_by_attr_name="trial",
-    )  # type: List[ExpDetTrial]
+    )  # type: list[ExpDetTrial]
     groupspecs = ancillary_relationship(  # type: ignore[assignment]
         parent_class_name="CardinalExpectationDetection",
         ancillary_class_name="ExpDetTrialGroupSpec",
         ancillary_fk_to_parent_attr_name="cardinal_expdet_id",
         ancillary_order_by_attr_name="group_num",
-    )  # type: List[ExpDetTrialGroupSpec]
+    )  # type: list[ExpDetTrialGroupSpec]
 
     @staticmethod
     def longname(req: "CamcopsRequest") -> str:
@@ -792,8 +797,12 @@ class CardinalExpectationDetection(TaskHasPatientMixin, Task):  # type: ignore[m
             </div>
             <table class="{CssClass.TASKCONFIG}">
                 <tr>
-                    <th width="50%">Configuration variable</th>
-                    <th width="50%">Value</th>
+                    <colgroup>
+                        <col class="cardinal-expdet-configuration-col" />
+                        <col class="cardinal-expdet-value-col" />
+                    </colgroup>
+                    <th>Configuration variable</th>
+                    <th>Value</th>
                 </tr>
         """
         h += tr_qa("Number of blocks", self.num_blocks)
@@ -837,7 +846,14 @@ class CardinalExpectationDetection(TaskHasPatientMixin, Task):  # type: ignore[m
         h += f"""
             </table>
             <table class="{CssClass.TASKDETAIL}">
-                <tr><th width="50%">Measure</th><th width="50%">Value</th></tr>
+                <tr>
+                    <colgroup>
+                        <col class="cardinal-expdet-measure-col" />
+                        <col class="cardinal-expdet-value-col" />
+                    </colgroup>
+                    <th>Measure</th>
+                    <th>Value</th>
+                </tr>
         """
         h += tr_qa("Aborted?", get_yes_no_none(req, self.aborted))
         h += tr_qa("Finished?", get_yes_no_none(req, self.finished))
@@ -1158,7 +1174,7 @@ class CardinalExpectationDetection(TaskHasPatientMixin, Task):  # type: ignore[m
             if n_absent > 0
             else None
         )
-        (c, dprime) = self.get_c_dprime(
+        c, dprime = self.get_c_dprime(
             p_detected_given_present, p_detected_given_absent
         )
         # hits: p_detected_given_present

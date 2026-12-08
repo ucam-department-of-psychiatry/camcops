@@ -8,7 +8,9 @@ on:
         paths:
             - tablet_qt/tools/build_qt.py
             - tablet_qy/tools/patches/**.patch
-            - tablet_qt/versions/qt_version.txt
+            - tablet_qt/versions/eigen.txt
+            - tablet_qt/versions/openssl.txt
+            - tablet_qt/versions/qt.txt
             - .github/scripts/change_apt_mirror.sh
             - .github/scripts/free_up_disk_space.sh
             - .github/scripts/install_msys_packages.ps1
@@ -24,7 +26,7 @@ jobs:
                       os: windows-2022
         runs-on: ${{ matrix.os }}
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - name: Free up disk space
               # The runner on Ubuntu will run out of space so we remove some of the things
               # we don't need.
@@ -32,9 +34,9 @@ jobs:
               run: |
                   set -eux -o pipefail
                   ${GITHUB_WORKSPACE}/.github/scripts/free_up_disk_space.sh
-            - uses: actions/setup-python@v5
+            - uses: actions/setup-python@v7
               with:
-                  python-version: 3.9
+                  python-version: "3.11"
             - name: Common Linux prerequisites
               if: runner.os == 'Linux'
               run: |
@@ -134,7 +136,7 @@ jobs:
                   ${{ github.workspace }}\.github\scripts\install_msys_packages.ps1
             - name: restore ccache
               id: ccache
-              uses: actions/cache@v3
+              uses: actions/cache@v6
               with:
                   path: ${{ runner.temp }}/ccache
                   # "github.run_id" is unique, which causes the cache to always get

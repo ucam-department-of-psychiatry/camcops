@@ -63,7 +63,6 @@ from camcops_server.cc_modules.cc_task import (
     TaskHasPatientMixin,
 )
 
-
 # =============================================================================
 # Icd10SpecPD
 # =============================================================================
@@ -721,8 +720,12 @@ class Icd10SpecPD(  # type: ignore[misc]
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 <tr>
-                    <th width="80%">Question</th>
-                    <th width="20%">Answer</th>
+                    <colgroup>
+                        <col class="icd10specpd-question-col" />
+                        <col class="icd10specpd-answer-col" />
+                    </colgroup>
+                    <th>Question</th>
+                    <th>Answer</th>
                 </tr>
         """
 
@@ -766,10 +769,7 @@ class Icd10SpecPD(  # type: ignore[misc]
         h += self.standard_pd_html(req, "dependent", Icd10SpecPD.N_DEPENDENT)
 
         # Done
-        h += (
-            """
+        h += """
             </table>
-        """
-            + ICD10_COPYRIGHT_DIV
-        )
+        """ + ICD10_COPYRIGHT_DIV
         return h

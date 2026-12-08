@@ -21,7 +21,9 @@
 #pragma once
 #include <QPointer>
 
+#include "aqfamily.h"
 #include "tasklib/task.h"
+
 
 class CamcopsApp;
 class OpenableWidget;
@@ -30,14 +32,15 @@ class QuMcqGrid;
 
 void initializeAq(TaskFactory& factory);
 
-class Aq : public Task
+class Aq : public AqFamily
 {
     Q_OBJECT
 
 public:
     Aq(CamcopsApp& app,
        DatabaseManager& db,
-       int load_pk = dbconst::NONEXISTENT_PK);
+       int load_pk = dbconst::NONEXISTENT_PK,
+       QObject* parent = nullptr);
     // ------------------------------------------------------------------------
     // Class overrides
     // ------------------------------------------------------------------------
@@ -45,22 +48,13 @@ public:
     virtual QString longname() const override;
     virtual QString description() const override;
 
-    virtual bool prohibitsCommercial() const override
-    {
-        return true;
-    }
-
     // ------------------------------------------------------------------------
     // Instance overrides
     // ------------------------------------------------------------------------
-    virtual bool isComplete() const override;
     virtual QStringList summary() const override;
-    virtual QStringList detail() const override;
-    virtual OpenableWidget* editor(bool read_only = false) override;
     // ------------------------------------------------------------------------
     // Task-specific calculations
     // ------------------------------------------------------------------------
-    QVariant score() const;
     QVariant socialSkillScore() const;
     QVariant attentionSwitchingScore() const;
     QVariant attentionToDetailScore() const;
@@ -69,15 +63,4 @@ public:
 
 public:
     static const QString AQ_TABLENAME;
-
-protected:
-    QStringList fieldNames() const;
-
-private:
-    QuMcqGrid* buildGrid(
-        int first_qnum, int last_qnum, QSharedPointer<NameValueOptions> options
-    );
-    QSharedPointer<NameValueOptions> buildOptions() const;
-    QVariant questionsScore(const QVector<int> qnums) const;
-    QVariant questionScore(const int qnum) const;
 };
