@@ -4061,3 +4061,5 @@ Current C++/SQLite client, Python/SQLAlchemy server
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - New task: :ref:`Obsessive-Compulsive Inventory Revised (OCI-R) <ocir>`. (Database revision 0089.)
+
+- New task: :ref:`Difficulties in Emotion Regulation Scale (DERS) <ders>`. (Database revision 0090.)
