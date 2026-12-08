@@ -181,7 +181,7 @@
 <context>
     <name>AffectiveMenu</name>
     <message>
-        <location filename="../menu/affectivemenu.cpp" line="+61"/>
+        <location filename="../menu/affectivemenu.cpp" line="+62"/>
         <source>Affective (mood and anxiety) disorders</source>
         <translation>Affektive (humør og angst) lidelser</translation>
     </message>
@@ -1466,6 +1466,14 @@ Flyt venligst, når det er muligt; dette reducerer mængden af patientidentifice
     </message>
 </context>
 <context>
+    <name>CpftAdultEatingDisordersS3ClinicalAdmissionsChain</name>
+    <message>
+        <location filename="../taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.cpp" line="+46"/>
+        <source>S3 Clinical (Admissions)</source>
+        <translation>S3 Klinisk (Indlæggelser)</translation>
+    </message>
+</context>
+<context>
     <name>CpftAdultEatingDisordersS3ClinicalChain</name>
     <message>
         <location filename="../taskchains/cpftadulteatingdisorderss3clinicalchain.cpp" line="+43"/>
@@ -2474,6 +2482,19 @@ enig</translation>
         <location line="+5"/>
         <source>31-item interviewer-administered questionnaire answered by a caregiver.</source>
         <translation>31-emne spørgeskema, administreret af en interviewer, svaret af en omsorgsperson.</translation>
+    </message>
+</context>
+<context>
+    <name>Ders</name>
+    <message>
+        <location filename="../tasks/ders.cpp" line="+96"/>
+        <source>Difficulties in Emotion Regulation Scale</source>
+        <translation>Difficulties in Emotion Regulation Scale [Skala for vanskeligheder med følelsesregulering]</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A 36-item, self-report measure developed to assess clinically relevant difficulties in emotion regulation.</source>
+        <translation>Et selvrapporteringsinstrument med 36 punkter, udviklet til at vurdere klinisk relevante vanskeligheder med følelsesregulering.</translation>
     </message>
 </context>
 <context>
@@ -4388,7 +4409,7 @@ enig</translation>
 <context>
     <name>NeurodiversityMenu</name>
     <message>
-        <location filename="../menu/neurodiversitymenu.cpp" line="+49"/>
+        <location filename="../menu/neurodiversitymenu.cpp" line="+50"/>
         <source>Neurodiversity</source>
         <translation>Neurodiversitet</translation>
     </message>
@@ -4404,6 +4425,19 @@ enig</translation>
         <location line="+5"/>
         <source>12-item carer-rated scale for use in dementia.</source>
         <translation>12-vare omsorgsgiver-rated skala til brug i demens.</translation>
+    </message>
+</context>
+<context>
+    <name>Ocir</name>
+    <message>
+        <location filename="../tasks/ocir.cpp" line="+83"/>
+        <source>Obsessive-Compulsive Inventory</source>
+        <translation>Obsessive-Compulsive Inventory [Obsessiv Kompulsiv Inventar]</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>An 18-item self-report measure to assess symptoms of obsessive–compulsive disorder (OCD).</source>
+        <translation>Et selvrapporteringsinstrument med 18 punkter til vurdering af symptomer på obsessiv-kompulsiv lidelse.</translation>
     </message>
 </context>
 <context>
@@ -5566,7 +5600,7 @@ enig</translation>
 <context>
     <name>SetMenuCpftAdultEatingDisorders</name>
     <message>
-        <location filename="../menu/setmenucpftadulteatingdisorders.cpp" line="+56"/>
+        <location filename="../menu/setmenucpftadulteatingdisorders.cpp" line="+59"/>
         <source>CPFT Adult Eating Disorders Service</source>
         <translation>CPFT Voksen Spiseforstyrrelser Service</translation>
     </message>
@@ -5581,7 +5615,7 @@ enig</translation>
         <translation>Opgavekæder</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Generic measures</source>
         <translation>Generiske foranstaltninger</translation>
     </message>
@@ -5591,7 +5625,7 @@ enig</translation>
         <translation>Særlige betingelser</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Treatment/care</source>
         <translation>Behandling/pleje</translation>
     </message>

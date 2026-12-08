@@ -876,6 +876,7 @@ SOURCES += \
     questionnairelib/quwaist.cpp \
     questionnairelib/quzoomcontainer.cpp \
     taskchains/cpftadulteatingdisorderscoiinanchain.cpp \
+    taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.cpp \
     taskchains/cpftadulteatingdisorderss3clinicalchain.cpp \
     taskchains/khandakermojochain.cpp \
     tasklib/inittasks.cpp \
@@ -937,6 +938,7 @@ SOURCES += \
     tasks/demoquestionnaire.cpp \
     tasks/demqol.cpp \
     tasks/demqolproxy.cpp \
+    tasks/ders.cpp \
     tasks/diagnosisicd10.cpp \
     tasks/diagnosisicd9cm.cpp \
     tasks/distressthermometer.cpp \
@@ -991,6 +993,7 @@ SOURCES += \
     tasks/moca.cpp \
     tasks/nart.cpp \
     tasks/npiq.cpp \
+    tasks/ocir.cpp \
     tasks/ors.cpp \
     tasks/panss.cpp \
     tasks/paradise24.cpp \
@@ -1377,6 +1380,7 @@ HEADERS += \
     questionnairelib/quwaist.h \
     questionnairelib/quzoomcontainer.h \
     taskchains/cpftadulteatingdisorderscoiinanchain.h \
+    taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.h \
     taskchains/cpftadulteatingdisorderss3clinicalchain.h \
     taskchains/khandakermojochain.h \
     tasklib/inittasks.h \
@@ -1438,6 +1442,7 @@ HEADERS += \
     tasks/demoquestionnaire.h \
     tasks/demqol.h \
     tasks/demqolproxy.h \
+    tasks/ders.h \
     tasks/diagnosisicd10.h \
     tasks/diagnosisicd9cm.h \
     tasks/distressthermometer.h \
@@ -1492,6 +1497,7 @@ HEADERS += \
     tasks/moca.h \
     tasks/nart.h \
     tasks/npiq.h \
+    tasks/ocir.h \
     tasks/ors.h \
     tasks/panss.h \
     tasks/paradise24.h \

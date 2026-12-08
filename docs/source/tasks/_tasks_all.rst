@@ -76,6 +76,7 @@ All tasks
     deakin_s1_healthreview.rst
     demoquestionnaire.rst
     demqol.rst
+    ders.rst
     distressthermometer.rst
     edeq.rst
     elixhauserci.rst
@@ -116,6 +117,7 @@ All tasks
     moca.rst
     nart.rst
     npiq.rst
+    ocir.rst
     ors.rst
     panss.rst
     paradise24.rst
