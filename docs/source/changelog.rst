@@ -112,6 +112,10 @@ Contributors
   - FHIR framework.
   - ... and lots more.
 
+- Louise Matthews, 2025.
+
+  - :ref:`PGIC <pgic>`
+
 
 Original Titanium/Javascript client, Python server with custom MySQL interface (defunct)
 ----------------------------------------------------------------------------------------
