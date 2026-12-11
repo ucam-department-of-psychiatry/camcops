@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CamCOPS 2.3.3\n"
 "Report-Msgid-Bugs-To: rnc1001@cam.ac.uk\n"
-"POT-Creation-Date: 2026-12-08 10:04+0000\n"
-"PO-Revision-Date: 2026-12-07 14:46+0000\n"
+"POT-Creation-Date: 2026-12-11 07:38+0000\n"
+"PO-Revision-Date: 2026-12-11 07:37+0000\n"
 "Last-Translator: \n"
 "Language: da_DK\n"
 "Language-Team: da_DK <LL@li.org>\n"
@@ -1889,10 +1889,9 @@ msgstr "Perinatal Patient-rated Outcome and Experience Measure [perinatalt patie
 msgid "Perinatal-POEM — Question summaries"
 msgstr "Perinatal-POEM — spørgsmål resuméer"
 
-#, fuzzy
-#| msgid "Clinical Global Impression – Schizophrenia"
+# | msgid "Clinical Global Impression – Schizophrenia"
 msgid "Patient Global Impression of Change"
-msgstr "Clinical Global Impression – Schizophrenia [klinisk global indtryk – skizofreni]"
+msgstr "Patient Global Impression of Change [patientens samlede vurdering af forandring]"
 
 msgid "Photograph"
 msgstr "Foto"
