@@ -20,8 +20,8 @@
 
 .. _pgic:
 
-Patients' Global Impression of Change (PGIC)
---------------------------------------------
+Patient Global Impression of Change (PGIC)
+------------------------------------------
 
 A single item self-report assessment tool designed to measure if there has been an improvement
 or decline in clinical status.
@@ -29,7 +29,7 @@ or decline in clinical status.
 PGIC is the patient-reported counterpart to the Global Improvement section of
 :ref:`Clinical Global Impressions – Improvements scale (CGI-I) <cgi_i>`. See Guy (1976).
 
-Patients' Global Impression of Change (PGIC) scores range from 1 (very much
+Patient Global Impression of Change (PGIC) scores range from 1 (very much
 improved) to 7 (very much worse). For our implementation the prompt is "Since my
 last visit, my mental health is:" and "Minimally" is replaced with "A little
 bit".
