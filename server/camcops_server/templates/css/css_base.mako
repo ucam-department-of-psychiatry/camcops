@@ -1328,6 +1328,12 @@ table.taskdetail td {
     width: 40%;
 }
 
+.pgic-statement-col {
+    width: 30%;
+}
+.pgic-answer-col {
+    width: 70%;
+}
 
 .phq15-question-col {
     width: 70%;

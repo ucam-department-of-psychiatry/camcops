@@ -32,7 +32,7 @@ from typing import Optional, TYPE_CHECKING
 from sqlalchemy.orm import Mapped
 
 from camcops_server.cc_modules.cc_constants import CssClass
-from camcops_server.cc_modules.cc_html import tr
+from camcops_server.cc_modules.cc_html import answer
 from camcops_server.cc_modules.cc_sqla_coltypes import (
     mapped_camcops_column,
     ONE_TO_SEVEN_CHECKER,
@@ -84,6 +84,10 @@ class Pgic(TaskHasPatientMixin, Task):  # type: ignore[misc]
                 </table>
             </div>
             <table class="{CssClass.TASKDETAIL}">
+                <colgroup>
+                    <col class="{css_col_prefix}-statement-col" />
+                    <col class="{css_col_prefix}-answer-col" />
+                </colgroup>
                 {rows}
             </table>
             <div class="{CssClass.FOOTNOTES}">
@@ -91,6 +95,7 @@ class Pgic(TaskHasPatientMixin, Task):  # type: ignore[misc]
         """.format(
             CssClass=CssClass,
             tr_is_complete=self.get_is_complete_tr(req),
+            css_col_prefix=self.__tablename__,
             rows=rows,
         )
         return html
@@ -99,12 +104,10 @@ class Pgic(TaskHasPatientMixin, Task):  # type: ignore[misc]
         question_text = self.xstring(
             req, "question"
         )  # refers to named string in XML file
-        header = f"""
-            <tr>
-                <th width="100%">{question_text}</th>
-            </tr>
-        """
-        response = self.xstring(req, f"a{self.question}")
-        row = tr(f"{self.question} - {response}")
 
-        return header + row
+        response = None
+        if self.question:
+            description = self.xstring(req, f"a{self.question}")
+            response = f"{self.question} — {description}"
+
+        return f"<tr><th>{question_text}</th><td>{answer(response)}</td></tr>"
