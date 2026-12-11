@@ -68,6 +68,7 @@
 #include "tasks/demoquestionnaire.h"
 #include "tasks/demqol.h"
 #include "tasks/demqolproxy.h"
+#include "tasks/ders.h"
 #include "tasks/diagnosisicd10.h"
 #include "tasks/diagnosisicd9cm.h"
 #include "tasks/distressthermometer.h"
@@ -123,6 +124,7 @@
 #include "tasks/moca.h"
 #include "tasks/nart.h"
 #include "tasks/npiq.h"
+#include "tasks/ocir.h"
 #include "tasks/ors.h"
 #include "tasks/panss.h"
 #include "tasks/paradise24.h"
@@ -134,6 +136,7 @@
 #include "tasks/pcls.h"
 #include "tasks/pdss.h"
 #include "tasks/perinatalpoem.h"
+#include "tasks/pgic.h"
 #include "tasks/photo.h"
 #include "tasks/photosequence.h"
 #include "tasks/phq15.h"
@@ -216,6 +219,7 @@ void InitTasks(TaskFactory& factory)
     initializeDemoQuestionnaire(factory);
     initializeDemqol(factory);
     initializeDemqolProxy(factory);
+    initializeDers(factory);
     initializeDiagnosisIcd9CM(factory);
     initializeDiagnosisIcd10(factory);
     initializeDistressThermometer(factory);
@@ -281,6 +285,7 @@ void InitTasks(TaskFactory& factory)
     initializeNart(factory);
     initializeNpiQ(factory);
 
+    initializeOcir(factory);
     initializeOrs(factory);
 
     initializePanss(factory);
@@ -293,6 +298,7 @@ void InitTasks(TaskFactory& factory)
     initializePclS(factory);
     initializePdss(factory);
     initializePerinatalPoem(factory);
+    initializePgic(factory);
     initializePhoto(factory);
     initializePhotoSequence(factory);
     initializePhq8(factory);

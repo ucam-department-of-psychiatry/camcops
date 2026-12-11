@@ -592,6 +592,8 @@ tablet_qt
     resources/camcops/stylesheets/validatinglineedit.css.rst
     taskchains/cpftadulteatingdisorderscoiinanchain.cpp.rst
     taskchains/cpftadulteatingdisorderscoiinanchain.h.rst
+    taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.cpp.rst
+    taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.h.rst
     taskchains/cpftadulteatingdisorderss3clinicalchain.cpp.rst
     taskchains/cpftadulteatingdisorderss3clinicalchain.h.rst
     taskchains/khandakermojochain.cpp.rst
@@ -716,6 +718,8 @@ tablet_qt
     tasks/demqol.h.rst
     tasks/demqolproxy.cpp.rst
     tasks/demqolproxy.h.rst
+    tasks/ders.cpp.rst
+    tasks/ders.h.rst
     tasks/diagnosisicd10.cpp.rst
     tasks/diagnosisicd10.h.rst
     tasks/diagnosisicd9cm.cpp.rst
@@ -826,6 +830,8 @@ tablet_qt
     tasks/nart.h.rst
     tasks/npiq.cpp.rst
     tasks/npiq.h.rst
+    tasks/ocir.cpp.rst
+    tasks/ocir.h.rst
     tasks/ors.cpp.rst
     tasks/ors.h.rst
     tasks/panss.cpp.rst
@@ -848,6 +854,8 @@ tablet_qt
     tasks/pdss.h.rst
     tasks/perinatalpoem.cpp.rst
     tasks/perinatalpoem.h.rst
+    tasks/pgic.cpp.rst
+    tasks/pgic.h.rst
     tasks/photo.cpp.rst
     tasks/photo.h.rst
     tasks/photosequence.cpp.rst

@@ -37,6 +37,7 @@ import os
 from os.path import abspath, dirname, isfile, join
 import shutil
 import subprocess
+import sys
 from typing import List
 
 from cardinal_pythonlib.logs import (
@@ -213,26 +214,30 @@ Operations:
     )
     op = args.operation  # type: str
 
-    pybabel = "pybabel"
+    pybabel = [sys.executable, "-m" "babel.messages.frontend"]
     poedit = "poedit"
 
     if op in (OP_EXTRACT, OP_ALL):
         log.info(f"EXTRACT: from code to a .pot file: {POT_FILE}")
         comment_tags_csv = ",".join(COMMENT_TAGS)
-        cmdargs = [
-            pybabel,
-            "extract",
-            # "--help",
-            f"--charset={CHARSET}",
-            f"--mapping-file={MAPPING_FILE}",
-            f"--output-file={POT_FILE}",
-            "--no-wrap",
-            f"--msgid-bugs-address={MSGID_BUGS_ADDR}",
-            f"--copyright-holder={COPYRIGHT_HOLDER}",
-            f"--project={PROJECT_NAME}",
-            f"--version={CAMCOPS_SERVER_VERSION_STRING}",
-            f"--add-comments={comment_tags_csv}",
-        ] + SOURCE_DIRS
+        cmdargs = (
+            pybabel
+            + [
+                "extract",
+                # "--help",
+                f"--charset={CHARSET}",
+                f"--mapping-file={MAPPING_FILE}",
+                "--no-location",
+                f"--output-file={POT_FILE}",
+                "--no-wrap",
+                f"--msgid-bugs-address={MSGID_BUGS_ADDR}",
+                f"--copyright-holder={COPYRIGHT_HOLDER}",
+                f"--project={PROJECT_NAME}",
+                f"--version={CAMCOPS_SERVER_VERSION_STRING}",
+                f"--add-comments={comment_tags_csv}",
+            ]
+            + SOURCE_DIRS
+        )
         run(cmdargs)
 
     if op in (OP_INIT_MISSING, OP_ALL):
@@ -246,8 +251,7 @@ Operations:
                 )
                 continue
             log.info(f"Making new .po file for {locale}: {po_filename}")
-            cmdargs = [
-                pybabel,
+            cmdargs = pybabel + [
                 "init",
                 f"--domain={DOMAIN}",
                 f"--input-file={POT_FILE}",
@@ -264,8 +268,7 @@ Operations:
                 log.warning(f"Missing .po file: {po_filename}")
                 continue
             log.info(f"Using .pot file to update .po file: {po_filename}")
-            cmdargs = [
-                pybabel,
+            cmdargs = pybabel + [
                 "update",
                 f"--domain={DOMAIN}",
                 f"--input-file={POT_FILE}",
@@ -292,8 +295,7 @@ Operations:
             po_filename = get_po_filename(locale)
             mo_filename = get_mo_filename(locale)
             log.info(f"Compiling .po file to .mo file: {mo_filename}")
-            cmdargs = [
-                pybabel,
+            cmdargs = pybabel + [
                 "compile",
                 f"--domain={DOMAIN}",
                 f"--input-file={po_filename}",
