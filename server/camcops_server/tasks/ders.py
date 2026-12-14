@@ -40,18 +40,12 @@ from camcops_server.cc_modules.cc_fhir import (
     FHIRAnswerType,
     FHIRQuestionType,
 )
+from camcops_server.cc_modules.cc_csv import to_csv
 from camcops_server.cc_modules.cc_html import answer, tr
 from camcops_server.cc_modules.cc_request import CamcopsRequest
 from camcops_server.cc_modules.cc_summaryelement import SummaryElement
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
 from camcops_server.cc_modules.cc_text import SS
-
-
-def to_csv(values: Iterable[Any]) -> str:
-    """
-    Create a comma-separated string from iterable.
-    """
-    return ", ".join(str(v) for v in values)
 
 
 class Ders(  # type: ignore[misc]
