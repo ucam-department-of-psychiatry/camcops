@@ -4059,3 +4059,5 @@ Current C++/SQLite client, Python/SQLAlchemy server
 
 **Client and server v2.4.26, IN PROGRESS**
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- New task: :ref:`Obsessive-Compulsive Inventory Revised (OCI-R) <ocir>`. (Database revision 0089.)
