@@ -116,7 +116,7 @@ dependencies = [
     "pyparsing==2.4.7",
     "pypdf==6.21.4",  # Used by cardinal_pythonlib.pdf
     "python-dateutil==2.9.0.post0",  # date/time extensions.
-    "sqlparse==0.6.0",
+    "sqlparse==0.6.1",  # use by cardinal_pythonlib.sql. No longer maintained
     # extra
     "py-bcrypt==0.4",  # used by cardinal_pythonlib.crypto
     # -------------------------------------------------------------------------
