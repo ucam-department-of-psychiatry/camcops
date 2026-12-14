@@ -130,6 +130,7 @@ All tasks
     phq8.rst
     phq9.rst
     phq15.rst
+    pid5.rst
     pss.rst
     pswq.rst
     qol.rst
