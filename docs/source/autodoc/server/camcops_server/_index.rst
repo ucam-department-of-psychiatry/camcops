@@ -123,6 +123,7 @@ server/camcops_server
     alembic/versions/0089_ocir.py.rst
     alembic/versions/0090_ders.py.rst
     alembic/versions/0091_pgic.py.rst
+    alembic/versions/0092_pid5.py.rst
     camcops_server.py.rst
     camcops_server_core.py.rst
     camcops_server_meta.py.rst
@@ -371,6 +372,7 @@ server/camcops_server
     extra_strings/phq15.xml.rst
     extra_strings/phq8.xml.rst
     extra_strings/phq9.xml.rst
+    extra_strings/pid5.xml.rst
     extra_strings/pswq.xml.rst
     extra_strings/psychiatricclerking.xml.rst
     extra_strings/qolbasic.xml.rst
@@ -486,6 +488,7 @@ server/camcops_server
     tasks/phq15.py.rst
     tasks/phq8.py.rst
     tasks/phq9.py.rst
+    tasks/pid5.py.rst
     tasks/progressnote.py.rst
     tasks/pswq.py.rst
     tasks/psychiatricclerking.py.rst

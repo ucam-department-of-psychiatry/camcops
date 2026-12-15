@@ -170,6 +170,7 @@ from camcops_server.tasks.photo import (
 from camcops_server.tasks.phq15 import Phq15
 from camcops_server.tasks.phq8 import Phq8
 from camcops_server.tasks.phq9 import Phq9
+from camcops_server.tasks.pid5 import Pid5
 from camcops_server.tasks.progressnote import ProgressNote
 from camcops_server.tasks.pswq import Pswq
 from camcops_server.tasks.psychiatricclerking import PsychiatricClerking
@@ -1257,6 +1258,13 @@ class Phq15Factory(TaskHasPatientFactory):
 class Phq8Factory(TaskHasPatientFactory):
     class Meta:
         model = Phq8
+
+    id = factory.Sequence(lambda n: n + 1)
+
+
+class Pid5Factory(TaskHasPatientFactory):
+    class Meta:
+        model = Pid5
 
     id = factory.Sequence(lambda n: n + 1)
 

@@ -162,6 +162,7 @@ from camcops_server.tasks.photo import Photo, PhotoSequence
 from camcops_server.tasks.phq8 import Phq8
 from camcops_server.tasks.phq9 import Phq9
 from camcops_server.tasks.phq15 import Phq15
+from camcops_server.tasks.pid5 import Pid5
 from camcops_server.tasks.progressnote import ProgressNote
 from camcops_server.tasks.pswq import Pswq
 from camcops_server.tasks.psychiatricclerking import PsychiatricClerking
