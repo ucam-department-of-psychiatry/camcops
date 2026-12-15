@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+  <task name="pgic" provides_trackers="true">
+    <string name="title">Patient Global Impression of Change</string>
+    <string name="question">Since my last visit, my mental health is:</string>
+    <string name="a1">Very much improved</string>
+    <string name="a2">Much improved</string>
+    <string name="a3">A little bit improved</string>
+    <string name="a4">No change</string>
+    <string name="a5">A little bit worse</string>
+    <string name="a6">Much worse</string>
+    <string name="a7">Very much worse</string>
+  </task>
+</resources>

@@ -112,6 +112,10 @@ Contributors
   - FHIR framework.
   - ... and lots more.
 
+- Louise Matthews, 2025.
+
+  - :ref:`PGIC <pgic>`
+
 
 Original Titanium/Javascript client, Python server with custom MySQL interface (defunct)
 ----------------------------------------------------------------------------------------
@@ -4059,3 +4063,9 @@ Current C++/SQLite client, Python/SQLAlchemy server
 
 **Client and server v2.4.26, IN PROGRESS**
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- New task: :ref:`Obsessive-Compulsive Inventory Revised (OCI-R) <ocir>`. (Database revision 0089.)
+
+- New task: :ref:`Difficulties in Emotion Regulation Scale (DERS) <ders>`. (Database revision 0090.)
+
+- New task: :ref:`Patient Global Impression of Change (PGI-C) <pgic>`. (Database revision 0091.)

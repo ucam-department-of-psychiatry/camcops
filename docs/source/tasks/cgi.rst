@@ -37,7 +37,7 @@ of Health, Education, and Welfare; Public Health Service; Alcohol, Drug Abuse,
 and Mental Health Administration; National Institute of Mental Health.
 
 More detail at
-http://www.cnsforum.com/clinicalresources/ratingscales/ratingpsychiatry/global_clinical_impression/.
+https://web.archive.org/web/20140227061120/http://www.cnsforum.com/clinicalresources/ratingscales/ratingpsychiatry/global_clinical_impression/
 
 Source
 ~~~~~~
