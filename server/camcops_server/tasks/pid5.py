@@ -566,10 +566,10 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
             )
 
             footnote_text = _(
-                "[{footnote_number}] Questions {questions_range}"
+                "[{footnote_number}] Questions {question_range}"
             ).format(
                 footnote_number=footnote_number,
-                questions_range=to_csv(self.TRAIT_FACETS[name]),
+                question_range=to_csv(self.TRAIT_FACETS[name]),
             )
             footnotes.append(
                 f'<p id="footnote_{footnote_number}">{footnote_text}</p>'
