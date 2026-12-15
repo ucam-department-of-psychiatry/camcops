@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
   <task name="pid5">
+    <string name="instructions">Instructions to the individual receiving care: This is a list of things different people might say about themselves. We are interested in how you would describe yourself. There are no “right” or “wrong” answers. So you can describe yourself as honestly as possible, we will keep your responses confidential. We’d like you to take your time and read each statement carefully, selecting the response that best describes you.
+    </string>
     <string name="q1">I don’t get as much pleasure out of things as others seem to.</string>
     <string name="q2">Plenty of people are out to get me.</string>
     <string name="q3">People would describe me as reckless.</string>
