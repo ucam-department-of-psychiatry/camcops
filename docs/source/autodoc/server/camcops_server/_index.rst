@@ -521,6 +521,7 @@ server/camcops_server
     tasks/tests/ocir_tests.py.rst
     tasks/tests/paradise24_tests.py.rst
     tasks/tests/perinatalpoem_tests.py.rst
+    tasks/tests/pid5_tests.py.rst
     tasks/tests/rapid3_tests.py.rst
     tasks/wemwbs.py.rst
     tasks/wsas.py.rst
