@@ -875,6 +875,16 @@ table.taskdetail td {
     width: 50%;
 }
 
+.ders-statement-col {
+    width: 70%;
+}
+.ders-answer-col {
+    width: 20%;
+}
+.ders-score-col {
+    width: 10%;
+}
+
 .diagnosis-diagnosis-col {
     width: 10%;
 }

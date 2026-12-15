@@ -403,15 +403,16 @@ class Ders(  # type: ignore[misc]
 
     def get_task_html_rows(self, req: CamcopsRequest) -> str:
         _ = req.gettext
+        css_col_prefix = self.__tablename__
         statement = _("Statement")
         answer = _("Answer")
         score_text = _("Score")
         header = f"""
             <tr>
                 <colgroup>
-                    <col class="aq-statement-col" />
-                    <col class="aq-answer-col" />
-                    <col class="aq-score-col" />
+                    <col class="{css_col_prefix}-statement-col" />
+                    <col class="{css_col_prefix}-answer-col" />
+                    <col class="{css_col_prefix}-score-col" />
                 </colgroup>
                 <th>{statement}</th>
                 <th>{answer}</th>
