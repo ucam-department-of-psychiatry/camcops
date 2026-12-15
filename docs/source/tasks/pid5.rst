@@ -55,6 +55,15 @@ From the source:
     This material can be reproduced without permission by researchers and by
     clinicians for use with their patients.
 
+    This measure may not be modified absent written permission from APA. This
+    measure can be reproduced, either electronically or in print formats,
+    without permission by researchers and by clinicians solely for use with
+    their patients in private-practice, research, or hospital settings. For the
+    avoidance of doubt, this includes that Clinicians may upload this instrument
+    into their own pre-existing electronic health software systems for patient
+    assessment and records when done solely for their own use with their
+    patients.
+
 
 History
 ~~~~~~~
