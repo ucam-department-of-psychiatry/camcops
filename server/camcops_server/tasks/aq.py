@@ -27,24 +27,18 @@ camcops_server/tasks/aq.py
 
 """
 
-from typing import Any, Iterable, Type
+from typing import Any, Type
 
 from sqlalchemy.sql.sqltypes import Integer
 
 from camcops_server.cc_modules.cc_constants import CssClass
+from camcops_server.cc_modules.cc_csv import to_csv
 from camcops_server.cc_modules.cc_db import add_multiple_columns
 from camcops_server.cc_modules.cc_html import answer, tr
 from camcops_server.cc_modules.cc_request import CamcopsRequest
 from camcops_server.cc_modules.cc_summaryelement import SummaryElement
 from camcops_server.cc_modules.cc_text import SS
 from camcops_server.tasks.aqcommon import AqCommon
-
-
-def to_csv(values: Iterable[Any]) -> str:
-    """
-    Create a comma-separated string from iterable.
-    """
-    return ", ".join(str(v) for v in values)
 
 
 class Aq(AqCommon):

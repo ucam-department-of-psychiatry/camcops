@@ -24,6 +24,7 @@
 #include "lib/uifunc.h"
 #include "menulib/menuitem.h"
 #include "taskchains/cpftadulteatingdisorderscoiinanchain.h"
+#include "taskchains/cpftadulteatingdisorderss3clinicaladmissionschain.h"
 #include "taskchains/cpftadulteatingdisorderss3clinicalchain.h"
 #include "tasks/aq.h"
 #include "tasks/aq10.h"
@@ -31,6 +32,7 @@
 #include "tasks/cet.h"
 #include "tasks/chit.h"
 #include "tasks/cia.h"
+#include "tasks/ders.h"
 #include "tasks/edeq.h"
 #include "tasks/eq5d5l.h"
 #include "tasks/gad7.h"
@@ -40,6 +42,7 @@
 #include "tasks/ided3d.h"
 #include "tasks/isaaq10.h"
 #include "tasks/isaaqed.h"
+#include "tasks/ocir.h"
 #include "tasks/paradise24.h"
 #include "tasks/phq9.h"
 #include "tasks/suppsp.h"
@@ -74,6 +77,9 @@ void SetMenuCpftAdultEatingDisorders::makeItems()
             new CpftAdultEatingDisordersS3ClinicalChain(m_app)
         ),
         MAKE_TASK_CHAIN_MENU_ITEM(
+            new CpftAdultEatingDisordersS3ClinicalAdmissionsChain(m_app)
+        ),
+        MAKE_TASK_CHAIN_MENU_ITEM(
             new CpftAdultEatingDisordersCoiinAnChain(m_app)
         ),
 
@@ -88,8 +94,10 @@ void SetMenuCpftAdultEatingDisorders::makeItems()
         MAKE_TASK_MENU_ITEM(Bmi::BMI_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Cet::CET_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Cia::CIA_TABLENAME, m_app),
+        MAKE_TASK_MENU_ITEM(Ders::DERS_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Edeq::EDEQ_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Gad7::GAD7_TABLENAME, m_app),
+        MAKE_TASK_MENU_ITEM(Ocir::OCIR_TABLENAME, m_app),
         MAKE_TASK_MENU_ITEM(Phq9::PHQ9_TABLENAME, m_app),
 
         MenuItem(tr("Treatment/care")).setLabelOnly(),

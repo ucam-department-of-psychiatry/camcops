@@ -23,7 +23,7 @@ camcops_server/tasks/tests/aq_tests.py
 
 ===============================================================================
 
-Test AQ-10 task.
+Test AQ task.
 
 """
 
