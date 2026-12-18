@@ -465,3 +465,12 @@ def a_href(url: str, text: str = None) -> str:
     """
     text = text or url
     return f'<a href="{url}">{text}</a>'
+
+
+def span_id(id_attr: str, text: str) -> str:
+    """
+    Returns a SPAN element with an id, which can be linked with:
+    <a href="#id_of_element">Link text</a>
+
+    """
+    return f'<span id="{id_attr}">{text}</span>'

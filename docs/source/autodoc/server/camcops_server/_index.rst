@@ -233,6 +233,7 @@ server/camcops_server
     cc_modules/tests/cc_formatter_tests.py.rst
     cc_modules/tests/cc_forms_tests.py.rst
     cc_modules/tests/cc_hl7_tests.py.rst
+    cc_modules/tests/cc_html_tests.py.rst
     cc_modules/tests/cc_patient_tests.py.rst
     cc_modules/tests/cc_patientidnum_tests.py.rst
     cc_modules/tests/cc_pdf_tests.py.rst
