@@ -599,13 +599,16 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
                     a_href(f"#q{question}", f"{question}{reverse}")
                 )
 
+            formatted_average = None
+            if average_trait_facet_score is not None:
+                formatted_average = f"{average_trait_facet_score:.2f}"
+
             trait_facet_scores.append(
                 tr(
                     trait_facet_link,
                     to_csv(question_links),
                     answer(trait_facet_score) + f" / {max_score}",
-                    answer(f"{average_trait_facet_score:.2f}")
-                    + f" / {self.MAX_Q_SCORE}",
+                    answer(formatted_average) + f" / {self.MAX_Q_SCORE}",
                 )
             )
 
@@ -630,13 +633,19 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
                 for f in facet_codes
             ]
 
+            formatted_score = formatted_average = None
+            if trait_domain_score is not None:
+                formatted_score = f"{trait_domain_score:.2f}"
+
+            if average_trait_domain_score is not None:
+                formatted_average = f"{average_trait_domain_score:.2f}"
+
             trait_domain_scores.append(
                 tr(
                     self.wxstring(req, f"domain_{domain_code}"),
                     to_csv(facet_links),
-                    answer(f"{trait_domain_score:.2f}") + f" / {max_score}",
-                    answer(f"{average_trait_domain_score:.2f}")
-                    + f" / {self.MAX_Q_SCORE}",
+                    answer(formatted_score) + f" / {max_score}",
+                    answer(formatted_average) + f" / {self.MAX_Q_SCORE}",
                 )
             )
 
