@@ -498,22 +498,27 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
 
             comment = f"{label} score (/{max_score})"
 
+            facet_score, _ = self.trait_facet_score(name)
+
             trait_facet_summaries.append(
                 SummaryElement(
                     name=name,
                     coltype=Integer(),
-                    value=self.trait_facet_score(name),
+                    value=facet_score,
                     comment=comment,
                 )
             )
 
         return self.standard_task_summary_fields() + trait_facet_summaries
 
-    def trait_facet_average(self, name: str) -> float:
-        return self.trait_facet_score(name) / len(self.TRAIT_FACETS[name])
+    def trait_facet_score(self, name: str) -> tuple[int, float]:
+        score = self.questions_score(self.TRAIT_FACETS[name])
+        if score is None:
+            return None, None
 
-    def trait_facet_score(self, name: str) -> int:
-        return self.questions_score(self.TRAIT_FACETS[name])
+        average = score / len(self.TRAIT_FACETS[name])
+
+        return score, average
 
     @classmethod
     def max_trait_facet_score(cls, name: str) -> int:
@@ -524,7 +529,11 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
         trait_facets = self.TRAIT_DOMAINS[domain_code]
 
         for facet_code in trait_facets:
-            score += self.trait_facet_average(facet_code)
+            facet_score, average = self.trait_facet_score(facet_code)
+            if facet_score is None:
+                return None, None
+
+            score += average
 
         return score, score / len(trait_facets)
 
@@ -572,8 +581,9 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
 
         for facet_code, questions in self.TRAIT_FACETS.items():
             max_score = self.max_trait_facet_score(facet_code)
-            trait_facet_score = self.trait_facet_score(facet_code)
-            average_trait_facet_score = self.trait_facet_average(facet_code)
+            trait_facet_score, average_trait_facet_score = (
+                self.trait_facet_score(facet_code)
+            )
             trait_facet_link = span_id(
                 facet_code, self.wxstring(req, f"trait_{facet_code}")
             )
