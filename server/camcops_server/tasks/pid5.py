@@ -519,7 +519,7 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
     def max_trait_facet_score(cls, name: str) -> int:
         return cls.MAX_Q_SCORE * len(cls.TRAIT_FACETS[name])
 
-    def trait_domain_score(self, domain_code: str) -> (float, float):
+    def trait_domain_score(self, domain_code: str) -> tuple[float, float]:
         score = 0.0
         trait_facets = self.TRAIT_DOMAINS[domain_code]
 

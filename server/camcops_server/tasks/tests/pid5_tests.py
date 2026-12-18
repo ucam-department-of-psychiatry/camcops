@@ -27,7 +27,6 @@ Test PID-5 task.
 
 """
 
-from typing import Generator
 from unittest import TestCase
 
 from camcops_server.tasks.pid5 import Pid5
@@ -466,12 +465,12 @@ class Pid5Tests(TestCase):
     def test_trait_facet_average_for_impulsivity(self) -> None:
         pid5 = Pid5()
 
-        pid5.q4 = 2
-        pid5.q16 = 2
-        pid5.q17 = 3
-        pid5.q22 = 2
-        pid5.q58 = 3  # Reversed so will score 0
-        pid5.q204 = 2
+        pid5.q4 = 2  # type: ignore[attr-defined]
+        pid5.q16 = 2  # type: ignore[attr-defined]
+        pid5.q17 = 3  # type: ignore[attr-defined]
+        pid5.q22 = 2  # type: ignore[attr-defined]
+        pid5.q58 = 3  # type: ignore[attr-defined]   # Reversed so score = 0
+        pid5.q204 = 2  # type: ignore[attr-defined]
 
         self.assertEqual(pid5.trait_facet_score("impulsivity"), 11)
         self.assertAlmostEqual(pid5.trait_facet_average("impulsivity"), 11 / 6)
@@ -480,32 +479,32 @@ class Pid5Tests(TestCase):
         pid5 = Pid5()
 
         # irresponsibility (15)
-        pid5.q31 = 3
-        pid5.q129 = 3
-        pid5.q156 = 3
-        pid5.q160 = 1
-        pid5.q171 = 2
-        pid5.q201 = 1
-        pid5.q210 = 1  # Reverse scored so will score 2
+        pid5.q31 = 3  # type: ignore[attr-defined]
+        pid5.q129 = 3  # type: ignore[attr-defined]
+        pid5.q156 = 3  # type: ignore[attr-defined]
+        pid5.q160 = 1  # type: ignore[attr-defined]
+        pid5.q171 = 2  # type: ignore[attr-defined]
+        pid5.q201 = 1  # type: ignore[attr-defined]
+        pid5.q210 = 1  # type: ignore[attr-defined]  # Reversed so score = 2
 
         # impulsivity (11)
-        pid5.q4 = 2
-        pid5.q16 = 2
-        pid5.q17 = 3
-        pid5.q22 = 2
-        pid5.q58 = 3  # Reverse-scored so will score 0
-        pid5.q204 = 2
+        pid5.q4 = 2  # type: ignore[attr-defined]
+        pid5.q16 = 2  # type: ignore[attr-defined]
+        pid5.q17 = 3  # type: ignore[attr-defined]
+        pid5.q22 = 2  # type: ignore[attr-defined]
+        pid5.q58 = 3  # type: ignore[attr-defined]  # Reversed so score = 0
+        pid5.q204 = 2  # type: ignore[attr-defined]
 
         # distractibility (21)
-        pid5.q6 = 3
-        pid5.q29 = 3
-        pid5.q47 = 1
-        pid5.q68 = 2
-        pid5.q88 = 3
-        pid5.q118 = 1
-        pid5.q132 = 3
-        pid5.q144 = 2
-        pid5.q199 = 3
+        pid5.q6 = 3  # type: ignore[attr-defined]
+        pid5.q29 = 3  # type: ignore[attr-defined]
+        pid5.q47 = 1  # type: ignore[attr-defined]
+        pid5.q68 = 2  # type: ignore[attr-defined]
+        pid5.q88 = 3  # type: ignore[attr-defined]
+        pid5.q118 = 1  # type: ignore[attr-defined]
+        pid5.q132 = 3  # type: ignore[attr-defined]
+        pid5.q144 = 2  # type: ignore[attr-defined]
+        pid5.q199 = 3  # type: ignore[attr-defined]
 
         sum_trait_facet_averages = (15 / 7) + (11 / 6) + (21 / 9)
         domain_score, domain_average = pid5.trait_domain_score("disinhibition")
@@ -523,8 +522,3 @@ class Pid5Tests(TestCase):
             return Pid5.VERY_FALSE_OR_OFTEN_FALSE
 
         return Pid5.VERY_TRUE_OR_OFTEN_TRUE
-
-    def normal_scoring_questions(self) -> Generator[str, None, None]:
-        for q_num in Pid5.ALL_QUESTIONS:
-            if q_num not in Pid5.REVERSE_SCORING_QUESTIONS:
-                yield q_num
