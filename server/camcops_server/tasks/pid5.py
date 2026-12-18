@@ -41,11 +41,10 @@ from camcops_server.cc_modules.cc_fhir import (
     FHIRAnswerType,
     FHIRQuestionType,
 )
-from camcops_server.cc_modules.cc_html import answer, tr
+from camcops_server.cc_modules.cc_html import a_href, answer, span_id, th, tr
 from camcops_server.cc_modules.cc_request import CamcopsRequest
 from camcops_server.cc_modules.cc_summaryelement import SummaryElement
 from camcops_server.cc_modules.cc_task import Task, TaskHasPatientMixin
-from camcops_server.cc_modules.cc_text import SS
 
 
 class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
@@ -183,6 +182,26 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
             209,
         ],
         "withdrawal": [10, 20, 75, 82, 136, 146, 147, 161, 182, 186],
+    }
+
+    TRAIT_DOMAINS = {
+        "negative_affect": [
+            "emotional_lability",
+            "anxiousness",
+            "separation_insecurity",
+        ],
+        "detachment": ["withdrawal", "anhedonia", "intimacy_avoidance"],
+        "antagonism": ["manipulativeness", "deceitfulness", "grandiosity"],
+        "disinhibition": [
+            "irresponsibility",
+            "impulsivity",
+            "distractibility",
+        ],
+        "psychoticism": [
+            "unusual_beliefs_and_experiences",
+            "eccentricity",
+            "perceptual_dysregulation",
+        ],
     }
 
     REVERSE_SCORING_QUESTIONS = [
@@ -468,17 +487,7 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
     def get_clinical_text(self, req: CamcopsRequest) -> list[CtvInfo]:
         if not self.is_complete():
             return CTV_INCOMPLETE
-        return [
-            CtvInfo(
-                content=(
-                    f"{req.sstring(SS.TOTAL_SCORE)} "
-                    f"{self.score()}/{self.MAX_TOTAL_SCORE}"
-                )
-            )
-        ]
-
-    def score(self) -> int | None:
-        return self.questions_score(self.all_questions())
+        return []
 
     def get_summaries(self, req: CamcopsRequest) -> list[SummaryElement]:
         trait_facet_summaries = []
@@ -498,18 +507,10 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
                 )
             )
 
-        return (
-            self.standard_task_summary_fields()
-            + [
-                SummaryElement(
-                    name="total",
-                    coltype=Integer(),
-                    value=self.score(),
-                    comment=f"Total score (/{self.MAX_TOTAL_SCORE})",
-                )
-            ]
-            + trait_facet_summaries
-        )
+        return self.standard_task_summary_fields() + trait_facet_summaries
+
+    def trait_facet_average(self, name: str) -> float:
+        return self.trait_facet_score(name) / len(self.TRAIT_FACETS[name])
 
     def trait_facet_score(self, name: str) -> int:
         return self.questions_score(self.TRAIT_FACETS[name])
@@ -517,6 +518,18 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
     @classmethod
     def max_trait_facet_score(cls, name: str) -> int:
         return cls.MAX_Q_SCORE * len(cls.TRAIT_FACETS[name])
+
+    def trait_domain_score(self, domain_code: str) -> (float, float):
+        score = 0.0
+        trait_facets = self.TRAIT_DOMAINS[domain_code]
+
+        for facet_code in trait_facets:
+            score += self.trait_facet_average(facet_code)
+
+        return score, score / len(trait_facets)
+
+    def max_trait_domain_score(self, name: str) -> int:
+        return self.MAX_Q_SCORE * len(self.TRAIT_DOMAINS[name])
 
     def questions_score(self, q_nums: Iterable[int]) -> int | None:
         total = 0
@@ -540,65 +553,104 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
             # 0 to 3 is translated to 3 - 0
             return self.MAX_Q_SCORE - a
 
-        return self.MIN_Q_SCORE + a
+        return a
 
     def get_task_html(self, req: CamcopsRequest) -> str:
         _ = req.gettext
 
         rows = self.get_task_html_rows(req)
 
-        trait_facet_scores = []
-        footnotes = []
+        trait_facet_scores = [
+            tr(
+                th(self.wxstring(req, "personality_trait_facet")),
+                th(self.wxstring(req, "pid5_items")),
+                th(self.wxstring(req, "total_facet_score")),
+                th(self.wxstring(req, "average_facet_score")),
+                literal=True,
+            )
+        ]
 
-        for index, name in enumerate(self.TRAIT_FACETS.keys()):
-            max_score = self.max_trait_facet_score(name)
+        for facet_code, questions in self.TRAIT_FACETS.items():
+            max_score = self.max_trait_facet_score(facet_code)
+            trait_facet_score = self.trait_facet_score(facet_code)
+            average_trait_facet_score = self.trait_facet_average(facet_code)
+            trait_facet_link = span_id(
+                facet_code, self.wxstring(req, f"trait_{facet_code}")
+            )
 
-            footnote_number = index + 1
-            href = f"#footnote_{footnote_number}"
-            footnote_link = f'<a href="{href}">[{footnote_number}]</a>'
+            question_links = []
+
+            for question in questions:
+                reverse = (
+                    "R" if question in self.REVERSE_SCORING_QUESTIONS else ""
+                )
+
+                question_links.append(
+                    a_href(f"#q{question}", f"{question}{reverse}")
+                )
 
             trait_facet_scores.append(
                 tr(
-                    self.wxstring(req, f"trait_{name}")
-                    + f" <sup>{footnote_link}</sup>",
-                    answer(self.trait_facet_score(name)) + f" / {max_score}",
+                    trait_facet_link,
+                    to_csv(question_links),
+                    answer(trait_facet_score) + f" / {max_score}",
+                    answer(f"{average_trait_facet_score:.2f}")
+                    + f" / {self.MAX_Q_SCORE}",
                 )
             )
 
-            footnote_text = _(
-                "[{footnote_number}] Questions {question_range}"
-            ).format(
-                footnote_number=footnote_number,
-                question_range=to_csv(self.TRAIT_FACETS[name]),
+        trait_domain_scores = [
+            tr(
+                th(self.wxstring(req, "personality_trait_domain")),
+                th(self.wxstring(req, "pid5_facet_scales contributing")),
+                th(self.wxstring(req, "total_of_average_facet_scores")),
+                th(self.wxstring(req, "overall_average_of_facet_scores")),
+                literal=True,
             )
-            footnotes.append(
-                f'<p id="footnote_{footnote_number}">{footnote_text}</p>'
+        ]
+
+        for domain_code, facet_codes in self.TRAIT_DOMAINS.items():
+            max_score = self.max_trait_domain_score(domain_code)
+            trait_domain_score, average_trait_domain_score = (
+                self.trait_domain_score(domain_code)
+            )
+
+            facet_links = [
+                a_href(f"#{f}", self.wxstring(req, f"trait_{f}"))
+                for f in facet_codes
+            ]
+
+            trait_domain_scores.append(
+                tr(
+                    self.wxstring(req, f"domain_{domain_code}"),
+                    to_csv(facet_links),
+                    answer(f"{trait_domain_score:.2f}") + f" / {max_score}",
+                    answer(f"{average_trait_domain_score:.2f}")
+                    + f" / {self.MAX_Q_SCORE}",
+                )
             )
 
         html = """
             <div class="{CssClass.SUMMARY}">
                 <table class="{CssClass.SUMMARY}">
                     {tr_is_complete}
-                    {total_score}
+                </table>
+                <table class="{CssClass.SUMMARY}">
+                    {trait_domain_scores}
+                </table>
+                <table class="{CssClass.SUMMARY}">
                     {trait_facet_scores}
                 </table>
             </div>
             <table class="{CssClass.TASKDETAIL}">
                 {rows}
             </table>
-            <div class="{CssClass.FOOTNOTES}">
-                {footnotes}
-            </div>
         """.format(
             CssClass=CssClass,
             tr_is_complete=self.get_is_complete_tr(req),
-            total_score=tr(
-                req.sstring(SS.TOTAL_SCORE),
-                answer(self.score()) + f" / {self.MAX_TOTAL_SCORE}",
-            ),
             rows=rows,
             trait_facet_scores="".join(trait_facet_scores),
-            footnotes="".join(footnotes),
+            trait_domain_scores="".join(trait_domain_scores),
         )
         return html
 
@@ -608,18 +660,18 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
         statement = _("Statement")
         answer = _("Answer")
         score_text = _("Score")
-        header = f"""
-            <tr>
+        colgroups = f"""
                 <colgroup>
                     <col class="{css_col_prefix}-statement-col" />
                     <col class="{css_col_prefix}-answer-col" />
                     <col class="{css_col_prefix}-score-col" />
                 </colgroup>
-                <th>{statement}</th>
-                <th>{answer}</th>
-                <th>{score_text}</th>
-            </tr>
         """
+
+        header = tr(
+            colgroups, th(statement), th(answer), th(score_text), literal=True
+        )
+
         return header + self.get_task_html_rows_for_range(
             req, self.FIRST_Q, self.LAST_Q
         )
@@ -629,14 +681,17 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
     ) -> str:
         rows = ""
         for q_num in range(first_q, last_q + 1):
+            reverse = "R" if q_num in self.REVERSE_SCORING_QUESTIONS else ""
+
             field = self.PREFIX + str(q_num)
-            question_cell = f"{q_num}. {self.xstring(req, field)}"
+            anchor = span_id(f"q{q_num}", f"{q_num}.")
+            question_cell = f"{anchor} {self.xstring(req, field)}"
             score = self.question_score(q_num)
 
             rows += tr(
                 question_cell,
                 answer(self.get_answer_cell(req, q_num)),
-                score,
+                f"{score}{reverse}",
             )
 
         return rows

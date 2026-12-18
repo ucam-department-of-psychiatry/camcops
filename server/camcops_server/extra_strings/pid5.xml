@@ -252,5 +252,18 @@
     <string name="trait_suspiciousness">Suspiciousness</string>
     <string name="trait_unusual_beliefs_and_experiences">Unusual Beliefs and Experiences</string>
     <string name="trait_withdrawal">Withdrawal</string>
+    <string name="domain_negative_affect">Negative Affect</string>
+    <string name="domain_detachment">Detachment</string>
+    <string name="domain_antagonism">Antagonism</string>
+    <string name="domain_disinhibition">Disinhibition</string>
+    <string name="domain_psychoticism">Psychoticism</string>
+    <string name="personality_trait_facet">Personality Trait Facet</string>
+    <string name="pid5_items">PID-5 items</string>
+    <string name="total_facet_score">Total/Partial Raw Facet Score</string>
+    <string name="average_facet_score">Average Facet Score</string>
+    <string name="personality_trait_domain">Personality Trait Domain</string>
+    <string name="pid5_facet_scales contributing">PID-5 Facet Scales Contributing Primarily to Domain</string>
+    <string name="total_of_average_facet_scores">Total of Average Facet Scores</string>
+    <string name="overall_average_of_facet_scores">Overall Average of Facet Scores</string>
   </task>
 </resources>

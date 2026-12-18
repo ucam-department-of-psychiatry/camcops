@@ -34,38 +34,6 @@ from camcops_server.tasks.pid5 import Pid5
 
 
 class Pid5Tests(TestCase):
-    def test_max_score_is_660(self) -> None:
-        pid5 = Pid5()
-
-        for q_num in self.normal_scoring_questions():
-            setattr(pid5, f"q{q_num}", Pid5.VERY_TRUE_OR_OFTEN_TRUE)
-
-        for q_num in Pid5.REVERSE_SCORING_QUESTIONS:
-            setattr(pid5, f"q{q_num}", Pid5.VERY_FALSE_OR_OFTEN_FALSE)
-
-        self.assertEqual(pid5.score(), 660)
-
-    def test_min_score_is_0(self) -> None:
-        pid5 = Pid5()
-
-        for q_num in self.normal_scoring_questions():
-            setattr(pid5, f"q{q_num}", Pid5.VERY_FALSE_OR_OFTEN_FALSE)
-
-        for q_num in Pid5.REVERSE_SCORING_QUESTIONS:
-            setattr(pid5, f"q{q_num}", Pid5.VERY_TRUE_OR_OFTEN_TRUE)
-
-        self.assertEqual(pid5.score(), 0)
-
-    def test_score_is_none_if_any_none(self) -> None:
-        pid5 = Pid5()
-
-        for q_num in Pid5.ALL_QUESTIONS:
-            setattr(pid5, f"q{q_num}", Pid5.VERY_TRUE_OR_OFTEN_TRUE)
-
-        pid5.q1 = None  # type: ignore[attr-defined]
-
-        self.assertIsNone(pid5.score())
-
     def test_incomplete_when_answers_missing(self) -> None:
         pid5 = Pid5()
 
@@ -494,6 +462,55 @@ class Pid5Tests(TestCase):
             setattr(pid5, f"q{q_num}", self.scoring_answer(q_num))
 
         self.assertEqual(pid5.trait_facet_score("withdrawal"), 30)
+
+    def test_trait_facet_average_for_impulsivity(self) -> None:
+        pid5 = Pid5()
+
+        pid5.q4 = 2
+        pid5.q16 = 2
+        pid5.q17 = 3
+        pid5.q22 = 2
+        pid5.q58 = 3  # Reversed so will score 0
+        pid5.q204 = 2
+
+        self.assertEqual(pid5.trait_facet_score("impulsivity"), 11)
+        self.assertAlmostEqual(pid5.trait_facet_average("impulsivity"), 11 / 6)
+
+    def test_trait_domain_score_for_disinhibition(self) -> None:
+        pid5 = Pid5()
+
+        # irresponsibility (15)
+        pid5.q31 = 3
+        pid5.q129 = 3
+        pid5.q156 = 3
+        pid5.q160 = 1
+        pid5.q171 = 2
+        pid5.q201 = 1
+        pid5.q210 = 1  # Reverse scored so will score 2
+
+        # impulsivity (11)
+        pid5.q4 = 2
+        pid5.q16 = 2
+        pid5.q17 = 3
+        pid5.q22 = 2
+        pid5.q58 = 3  # Reverse-scored so will score 0
+        pid5.q204 = 2
+
+        # distractibility (21)
+        pid5.q6 = 3
+        pid5.q29 = 3
+        pid5.q47 = 1
+        pid5.q68 = 2
+        pid5.q88 = 3
+        pid5.q118 = 1
+        pid5.q132 = 3
+        pid5.q144 = 2
+        pid5.q199 = 3
+
+        sum_trait_facet_averages = (15 / 7) + (11 / 6) + (21 / 9)
+        domain_score, domain_average = pid5.trait_domain_score("disinhibition")
+        self.assertAlmostEqual(domain_score, sum_trait_facet_averages)
+        self.assertAlmostEqual(domain_average, sum_trait_facet_averages / 3)
 
     def non_scoring_answer(self, q_num: int) -> int:
         if q_num in Pid5.REVERSE_SCORING_QUESTIONS:
