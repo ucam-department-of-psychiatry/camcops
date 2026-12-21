@@ -520,6 +520,19 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
 
         return score, average
 
+    def prorated_trait_facet_score(self, name: str) -> float | None:
+        questions = self.TRAIT_FACETS[name]
+
+        answered_questions = [
+            q for q in questions if self.is_field_not_none(f"q{q}")
+        ]
+
+        partial_raw_score = self.questions_score(answered_questions)
+        if partial_raw_score is None:
+            return None
+
+        return (partial_raw_score * len(questions)) / len(answered_questions)
+
     @classmethod
     def max_trait_facet_score(cls, name: str) -> int:
         return cls.MAX_Q_SCORE * len(cls.TRAIT_FACETS[name])
@@ -541,6 +554,9 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
         return self.MAX_Q_SCORE * len(self.TRAIT_DOMAINS[name])
 
     def questions_score(self, q_nums: Iterable[int]) -> int | None:
+        if not q_nums:
+            return None
+
         total = 0
 
         for q_num in q_nums:
@@ -574,6 +590,7 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
                 th(self.wxstring(req, "personality_trait_facet")),
                 th(self.wxstring(req, "pid5_items")),
                 th(self.wxstring(req, "total_facet_score")),
+                th(self.wxstring(req, "prorated_raw_facet_score")),
                 th(self.wxstring(req, "average_facet_score")),
                 literal=True,
             )
@@ -581,9 +598,6 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
 
         for facet_code, questions in self.TRAIT_FACETS.items():
             max_score = self.max_trait_facet_score(facet_code)
-            trait_facet_score, average_trait_facet_score = (
-                self.trait_facet_score(facet_code)
-            )
             trait_facet_link = span_id(
                 facet_code, self.wxstring(req, f"trait_{facet_code}")
             )
@@ -599,15 +613,28 @@ class Pid5(TaskHasPatientMixin, Task):  # type: ignore[misc]
                     a_href(f"#q{question}", f"{question}{reverse}")
                 )
 
+            trait_facet_score, average_trait_facet_score = (
+                self.trait_facet_score(facet_code)
+            )
             formatted_average = None
             if average_trait_facet_score is not None:
                 formatted_average = f"{average_trait_facet_score:.2f}"
+
+            prorated_raw_facet_score = self.prorated_trait_facet_score(
+                facet_code
+            )
+            formatted_prorated_raw_facet_score = None
+            if prorated_raw_facet_score is not None:
+                formatted_prorated_raw_facet_score = (
+                    f"{prorated_raw_facet_score:.2f}"
+                )
 
             trait_facet_scores.append(
                 tr(
                     trait_facet_link,
                     to_csv(question_links),
                     answer(trait_facet_score) + f" / {max_score}",
+                    answer(formatted_prorated_raw_facet_score),
                     answer(formatted_average) + f" / {self.MAX_Q_SCORE}",
                 )
             )

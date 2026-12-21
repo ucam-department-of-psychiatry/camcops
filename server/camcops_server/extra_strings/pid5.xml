@@ -260,6 +260,7 @@
     <string name="personality_trait_facet">Personality Trait Facet</string>
     <string name="pid5_items">PID-5 items</string>
     <string name="total_facet_score">Total/Partial Raw Facet Score</string>
+    <string name="prorated_raw_facet_score">Prorated Raw Facet Score</string>
     <string name="average_facet_score">Average Facet Score</string>
     <string name="personality_trait_domain">Personality Trait Domain</string>
     <string name="pid5_facet_scales contributing">PID-5 Facet Scales Contributing Primarily to Domain</string>

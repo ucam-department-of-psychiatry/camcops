@@ -72,6 +72,31 @@ class Pid5Tests(TestCase):
 
         self.assertEqual(pid5.trait_facet_score("anhedonia")[0], 24)
 
+    def test_prorated_anhedonia_score_for_answered_questions(self) -> None:
+        pid5 = Pid5()
+
+        for q_num in [1, 23, 26, 30, 124]:  # 155, 157, 189 unanswered
+            setattr(pid5, f"q{q_num}", self.scoring_answer(q_num))
+
+        partial_raw_score = 15
+        items_in_facet = 8
+        items_answered = 5
+        expected_prorated_score = (
+            partial_raw_score * items_in_facet
+        ) / items_answered
+
+        self.assertEqual(
+            pid5.prorated_trait_facet_score("anhedonia"),
+            expected_prorated_score,
+        )
+
+    def test_prorated_anhedonia_score_none_for_no_answered_questions(
+        self,
+    ) -> None:
+        pid5 = Pid5()
+
+        self.assertIsNone(pid5.prorated_trait_facet_score("anhedonia"))
+
     def test_min_anxiousness_score_is_0(self) -> None:
         pid5 = Pid5()
 
