@@ -97,11 +97,9 @@ jobs:
                   sudo update-alternatives --remove-all clang
                   sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
                   sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100
-                  sudo update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-18 1
 
                   clang --version
                   clang++ --version
-                  clang-format --version
                   exit 1
 
             - name: Restore ccache
