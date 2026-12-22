@@ -40,6 +40,7 @@ jobs:
                   bison \
                   build-essential \
                   ccache \
+                  clang \
                   cmake \
                   flex \
                   git \
@@ -47,6 +48,7 @@ jobs:
                   libass-dev \
                   libatspi2.0-dev \
                   libbluetooth-dev \
+                  libclang-22-dev \
                   libcups2-dev \
                   libdrm-dev \
                   libegl1-mesa-dev \
