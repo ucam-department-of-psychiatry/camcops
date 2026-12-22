@@ -42,7 +42,6 @@
 #include <QUrl>
 #include <QUrlQuery>
 
-#include "common/platform.h"
 #include "common/preprocessor_aid.h"  // IWYU pragma: keep
 #include "common/varconst.h"
 #include "core/camcopsapp.h"
