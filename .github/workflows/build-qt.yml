@@ -20,8 +20,8 @@ jobs:
         strategy:
             matrix:
                 include:
-                    - name: ubuntu-22.04
-                      os: ubuntu-22.04
+                    - name: ubuntu-26.04
+                      os: ubuntu-26.04
                     - name: windows-2022
                       os: windows-2022
         runs-on: ${{ matrix.os }}
@@ -87,7 +87,7 @@ jobs:
                   zlib1g-dev
 
             - name: Ubuntu 22.04 prerequisites
-              if: matrix.os == 'ubuntu-22.04'
+              if: matrix.os == 'ubuntu-26.04'
               run: |
                   set -eux -o pipefail
                   sudo apt-get -y install \
@@ -219,7 +219,7 @@ jobs:
                   cd tablet_qt/tools
                   ./build_qt.py --build_linux_x86_64
             - name: Create tarfile
-              if: matrix.os == 'ubuntu-22.04'
+              if: matrix.os == 'ubuntu-26.04'
               run: |
                   set -eux -o pipefail
                   echo "Free space:"
@@ -234,7 +234,7 @@ jobs:
             - name: Work out tag
               # We need to specify a tag, but because we are creating a draft release we never
               # intend to publish, GitHub will name the release untagged-<some hash>
-              if: matrix.os == 'ubuntu-22.04'
+              if: matrix.os == 'ubuntu-26.04'
               id: vars
               run: |
                   set -euo pipefail
@@ -242,7 +242,7 @@ jobs:
                   SHORT_SHA="$(echo ${GITHUB_SHA} | cut -c1-7)"
                   echo "tag=qt_${QT_VERSION}_${SHORT_SHA}" >> $GITHUB_OUTPUT
             - name: Release Qt
-              if: matrix.os == 'ubuntu-22.04'
+              if: matrix.os == 'ubuntu-26.04'
               uses: ncipollo/release-action@v1
               with:
                   artifacts: "/tmp/qt.tgz"
