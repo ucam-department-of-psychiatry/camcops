@@ -80,7 +80,7 @@ QString Ocir::shortname() const
 
 QString Ocir::longname() const
 {
-    return tr("Obsessive-Compulsive Inventory");
+    return tr("Obsessive–Compulsive Inventory—Revised");
 }
 
 QString Ocir::description() const

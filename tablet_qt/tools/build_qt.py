@@ -578,7 +578,11 @@ with open(join(VERSIONS_DIR, "eigen.txt")) as f:
     EIGEN_VERSION = f.read().strip()
 
 # FFmpeg
-FFMPEG_VERSION = "n6.0"
+FFMPEG_VERSION = "n6.1.7"
+# 2026-12-22: with version "n6.0", compilation failed with
+#   ./libavcodec/x86/mathops.h:125: Error: operand type mismatch for `shr'
+# = https://trac.ffmpeg.org/ticket/10405
+# Fixed in 2023 in the n6 chain, so moved from n6.0 to n6.1.7.
 
 # Mac things; https://gist.github.com/armadsen/b30f352a8d6f6c87a146
 MIN_IOS_VERSION = "7.0"

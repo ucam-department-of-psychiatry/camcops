@@ -4418,8 +4418,8 @@ enig</translation>
     <name>Ocir</name>
     <message>
         <location filename="../tasks/ocir.cpp" line="+83"/>
-        <source>Obsessive-Compulsive Inventory</source>
-        <translation>Obsessive-Compulsive Inventory [Obsessiv Kompulsiv Inventar]</translation>
+        <source>Obsessive–Compulsive Inventory—Revised</source>
+        <translation>Obsessive–Compulsive Inventory—Revised [Obsessiv–Kompulsivt Inventar — revideret]</translation>
     </message>
     <message>
         <location line="+5"/>

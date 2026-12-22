@@ -1828,8 +1828,8 @@ msgstr "National Adult Reading Test [national voksen læsning test; ENGELSK SPRO
 msgid "Neuropsychiatric Inventory Questionnaire"
 msgstr "Neuropsychiatry Inventory Questionnaire [neuropsykiatrisk opgørelse spørgeskema]"
 
-msgid "Obsessive-Compulsive Inventory Revised"
-msgstr "Obsessive-Compulsive Inventory Revised [Obsessiv-Kompulsiv Inventar]"
+msgid "Obsessive–Compulsive Inventory—Revised"
+msgstr "Obsessive–Compulsive Inventory—Revised [Obsessiv–Kompulsivt Inventar — revideret]"
 
 msgid "Statement"
 msgstr "Erklæring"

@@ -23,7 +23,7 @@ camcops_server/tasks/ocir.py
 
 ===============================================================================
 
-**Obsessive-Compulsive Inventory Revised (OCI-R) task.**
+**Obsessive–Compulsive Inventory—Revised (OCI-R) task.**
 
 """
 
@@ -57,7 +57,7 @@ class Ocir(TaskHasPatientMixin, Task):  # type: ignore[misc]
     FIRST_Q = 1
     LAST_Q = 18
 
-    MAX_Q_SCORE = 4
+    MAX_Q_SCORE = 4  # questions scored 0-4
 
     MAX_TOTAL_SCORE = LAST_Q * MAX_Q_SCORE
 
@@ -70,6 +70,9 @@ class Ocir(TaskHasPatientMixin, Task):  # type: ignore[misc]
     ORDERING_QUESTIONS = [3, 9, 15]
     CHECKING_QUESTIONS = [2, 8, 14]
     NEUTRALISING_QUESTIONS = [4, 10, 16]
+    # Mental neutralising in the OCI-R is primarily to do with numbers.
+    # Other elements (e.g. having to pray to cancel bad thoughts/feelings)
+    # were in the OCI, but were eliminated for the OCI-R.
 
     @classmethod
     def extend_columns(cls: Type["Ocir"], **kwargs: Any) -> None:
@@ -84,34 +87,34 @@ class Ocir(TaskHasPatientMixin, Task):  # type: ignore[misc]
             comment_fmt=cls.PREFIX + "{n} - {s}",
             comment_strings=[
                 # 1-5:
-                "things get in way",
-                "check things",
-                "objects not arranged",
-                "compelled to count",
-                "object touched by strangers",
+                "things get in way",  # 1. hoarding
+                "check things",  # 2. checking
+                "objects not arranged",  # 3. ordering
+                "compelled to count",  # 4. neutralising
+                "object touched by strangers",  # 5. washing
                 # 6-10:
-                "control thoughts",
-                "collect things",
-                "check doors etc",
-                "others change arrangement",
-                "repeat numbers",
+                "control thoughts",  # 6. obsessing
+                "collect things",  # 7. hoarding
+                "check doors etc",  # 8. checking
+                "others change arrangement",  # 9. ordering
+                "repeat numbers",  # 10. neutralising
                 # 11-15:
-                "feel contaminated",
-                "unpleasant thoughts",
-                "avoid throwing away",
-                "check gas etc",
-                "particular order",
+                "feel contaminated",  # 11. washing
+                "unpleasant thoughts",  # 12. obsessing
+                "avoid throwing away",  # 13. hoarding
+                "check gas etc",  # 14. checking
+                "particular order",  # 15. ordering
                 # 15-18:
-                "good and bad numbers",
-                "handwashing",
-                "nasty thoughts",
+                "good and bad numbers",  # 16. neutralising
+                "handwashing",  # 17. washing
+                "nasty thoughts",  # 18. obsessing
             ],
         )
 
     @staticmethod
     def longname(req: CamcopsRequest) -> str:
         _ = req.gettext
-        return _("Obsessive-Compulsive Inventory Revised")
+        return _("Obsessive–Compulsive Inventory—Revised")
 
     @classmethod
     def all_field_names(cls) -> list[str]:
@@ -415,3 +418,7 @@ class Ocir(TaskHasPatientMixin, Task):  # type: ignore[misc]
                 )
             )
         return items
+
+    # SNOMED CT: there is a relevant code, 50324005 | Obsessive compulsive
+    # inventory score (observable entity) |, but this is not specific to the
+    # OCI-R.

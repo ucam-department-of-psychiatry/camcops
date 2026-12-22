@@ -1803,7 +1803,7 @@ msgstr ""
 msgid "Neuropsychiatric Inventory Questionnaire"
 msgstr ""
 
-msgid "Obsessive-Compulsive Inventory Revised"
+msgid "Obsessive–Compulsive Inventory—Revised"
 msgstr ""
 
 msgid "Statement"
