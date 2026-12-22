@@ -100,7 +100,6 @@ jobs:
 
                   clang --version
                   clang++ --version
-                  exit 1
 
             - name: Restore ccache
               id: ccache
