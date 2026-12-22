@@ -3659,6 +3659,16 @@ def configure_qt(cfg: Config, target_platform: Platform) -> None:
         )
         if qt_openssl_linkage_static:
             qt_config_args.append("-openssl-linked")  # OpenSSL
+            qt_config_args += ["-openssl", "no"]  # OpenSSL
+            # ... otherwise can get this error:
+            #
+            # ERROR: Feature "openssl": Forcing to "ON" breaks its condition:
+            #     QT_FEATURE_openssl_runtime OR QT_FEATURE_openssl_linked
+            # Condition values dump:
+            #     QT_FEATURE_openssl_runtime = "OFF"
+            #     QT_FEATURE_openssl_linked = "OFF"
+            #
+            # Details at https://doc.qt.io/qt-6/configure-options.html#ssl.
             qt_config_cmake_args.append("-DOPENSSL_USE_STATIC_LIBS=ON")
         else:
             qt_config_args += ["-openssl", "yes"]  # OpenSSL
