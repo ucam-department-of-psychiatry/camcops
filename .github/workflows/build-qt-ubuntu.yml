@@ -38,12 +38,42 @@ jobs:
                   clang-20 \
                   llvm-20 \
                   llvm-20-dev \
+                  libclang-rt-20-dev \
+                  llvm-20-tools \
+                  libclang1-20 \
+                  llvm-20-linker-tools \
+                  libclang-common-20-dev:amd64 \
+                  llvm-20-runtime \
+                  lld-20 \
+                  clang-format-20 \
+                  libclang-cpp20 \
                   clang-21 \
                   llvm-21 \
                   llvm-21-dev \
+                  llvm-21-runtime \
+                  python3-lldb-21 \
+                  lld-21 \
+                  liblldb-21 \
+                  llvm-21-tools \
+                  lldb-21 \
+                  libclang-rt-21-dev \
+                  clang-format-21 \
+                  libclang-common-21-dev:amd64 \
+                  llvm-21-linker-tools \
+                  libclang1-21 \
+                  libclang-cpp21 \
                   clang-22 \
                   llvm-22 \
-                  llvm-22-dev
+                  llvm-22-dev \
+                  llvm-22-tools \
+                  llvm-22-runtime \
+                  lld-22 \
+                  libclang-rt-22-dev \
+                  llvm-22-linker-tools \
+                  clang-format-22 \
+                  libclang1-22 \
+                  libclang-common-22-dev:amd64 \
+                  libclang-cpp22
 
                   sudo apt-get -y install \
                   '^libxcb.*-dev' \
