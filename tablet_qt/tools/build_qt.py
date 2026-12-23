@@ -578,7 +578,7 @@ with open(join(VERSIONS_DIR, "eigen.txt")) as f:
     EIGEN_VERSION = f.read().strip()
 
 # FFmpeg
-FFMPEG_VERSION = "n6.0"
+FFMPEG_VERSION = "n7.1.3"
 
 # Mac things; https://gist.github.com/armadsen/b30f352a8d6f6c87a146
 MIN_IOS_VERSION = "7.0"
@@ -3656,6 +3656,40 @@ def configure_qt(cfg: Config, target_platform: Platform) -> None:
         if qt_openssl_linkage_static:
             qt_config_args.append("-openssl-linked")  # OpenSSL
             qt_config_cmake_args.append("-DOPENSSL_USE_STATIC_LIBS=ON")
+            # 2026-12-22: Can get this error:
+            #
+            # ERROR: Feature "openssl": Forcing to "ON" breaks its condition:
+            #     QT_FEATURE_openssl_runtime OR QT_FEATURE_openssl_linked
+            # Condition values dump:
+            #     QT_FEATURE_openssl_runtime = "OFF"
+            #     QT_FEATURE_openssl_linked = "OFF"
+            #
+            # Details at https://doc.qt.io/qt-6/configure-options.html#ssl.
+            # This error arises from src/qt6/qtbase/configure.cmake,
+            # where it does this:
+            #
+            # CONDITION QT_FEATURE_openssl_runtime OR QT_FEATURE_openssl_linked
+            #
+            # but "openssl_linked" may fail earlier, e.g. because it relies on
+            # "TEST_opensslv30" and that comes from
+            # "qt_config_compile_test(opensslv30 ...", generating output like:
+            #
+            # -- [QtBase] Performing Test HAVE_opensslv30 - Failed
+            #
+            # Set log level just for the top-level cmake call:
+            #   qt_config_cmake_args.append("--log-level=VERBOSE")
+            # Or, set log level for any child cmake calls too:
+            #   qt_config_cmake_args.append("-DCMAKE_MESSAGE_LOG_LEVEL=TRACE")
+            # But to see compiler errors from qt_config_compile_test, put
+            # this in configure.cmake just after that call:
+            #
+            #   if(NOT TEST_opensslv30)
+            #       message(STATUS "Compile test failed with output:\n${TEST_opensslv30_OUTPUT}")  # noqa: E501
+            #   endif()
+            #
+            # In this case, libjitterentropy.a was not being found. Fixed with
+            #
+            #   sudo apt install libjitterentropy3-dev
         else:
             qt_config_args += ["-openssl", "yes"]  # OpenSSL
 

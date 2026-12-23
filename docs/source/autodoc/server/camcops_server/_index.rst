@@ -120,6 +120,7 @@ server/camcops_server
     alembic/versions/0086_hamd_specific_comments.py.rst
     alembic/versions/0087_empsa.py.rst
     alembic/versions/0088_aq10.py.rst
+    alembic/versions/0089_ocir.py.rst
     camcops_server.py.rst
     camcops_server_core.py.rst
     camcops_server_meta.py.rst
@@ -137,6 +138,7 @@ server/camcops_server
     cc_modules/cc_config.py.rst
     cc_modules/cc_constants.py.rst
     cc_modules/cc_convert.py.rst
+    cc_modules/cc_csv.py.rst
     cc_modules/cc_ctvinfo.py.rst
     cc_modules/cc_dataclasses.py.rst
     cc_modules/cc_db.py.rst
@@ -218,6 +220,7 @@ server/camcops_server
     cc_modules/tests/cc_all_models_tests.py.rst
     cc_modules/tests/cc_blob_tests.py.rst
     cc_modules/tests/cc_config_tests.py.rst
+    cc_modules/tests/cc_csv_tests.py.rst
     cc_modules/tests/cc_device_tests.py.rst
     cc_modules/tests/cc_dump_tests.py.rst
     cc_modules/tests/cc_export_tests.py.rst
@@ -275,6 +278,7 @@ server/camcops_server
     extra_string_templates/lynall_iam_life_TEMPLATE.xml.rst
     extra_string_templates/moca_TEMPLATE.xml.rst
     extra_string_templates/npiq_TEMPLATE.xml.rst
+    extra_string_templates/ocir_TEMPLATE.xml.rst
     extra_string_templates/ors_TEMPLATE.xml.rst
     extra_string_templates/pdss_TEMPLATE.xml.rst
     extra_string_templates/rapid3_TEMPLATE.xml.rst
@@ -463,6 +467,7 @@ server/camcops_server
     tasks/moca.py.rst
     tasks/nart.py.rst
     tasks/npiq.py.rst
+    tasks/ocir.py.rst
     tasks/ors.py.rst
     tasks/panss.py.rst
     tasks/paradise24.py.rst
@@ -503,6 +508,7 @@ server/camcops_server
     tasks/tests/empsa_tests.py.rst
     tasks/tests/factories.py.rst
     tasks/tests/maas_tests.py.rst
+    tasks/tests/ocir_tests.py.rst
     tasks/tests/paradise24_tests.py.rst
     tasks/tests/perinatalpoem_tests.py.rst
     tasks/tests/rapid3_tests.py.rst
