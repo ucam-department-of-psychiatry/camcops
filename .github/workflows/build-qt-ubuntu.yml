@@ -145,9 +145,6 @@ jobs:
 
                   ls -l /usr/lib/llvm*
 
-                  dpkg -S /usr/lib/llvm-21
-
-                  exit 1
 
             - name: Restore ccache
               id: ccache
