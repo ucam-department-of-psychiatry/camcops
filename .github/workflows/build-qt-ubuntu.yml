@@ -33,6 +33,21 @@ jobs:
                   set -euo pipefail
                   ${GITHUB_WORKSPACE}/.github/scripts/change_apt_mirror.sh
                   ${GITHUB_WORKSPACE}/.github/scripts/add_apt_sources.sh
+
+                  sudo apt-get -y remove \
+                  clang-20 \
+                  libclang-20-dev \
+                  llvm-20 \
+                  llvm-20-dev \
+                  clang-21 \
+                  libclang-21-dev \
+                  llvm-21 \
+                  llvm-21-dev \
+                  clang-22 \
+                  libclang-22-dev \
+                  llvm-22 \
+                  llvm-22-dev
+
                   sudo apt-get -y install \
                   '^libxcb.*-dev' \
                   autoconf \
@@ -94,12 +109,12 @@ jobs:
                   yasm \
                   zlib1g-dev
 
-                  sudo update-alternatives --remove-all clang
-                  sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
-                  sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100
-
                   clang --version
                   clang++ --version
+
+                  ls -l /usr/lib/llvm*
+
+                  exit 1
 
             - name: Restore ccache
               id: ccache
@@ -160,8 +175,6 @@ jobs:
                   df -h
                   source ${HOME}/venv/bin/activate
                   export CAMCOPS_QT6_BASE_DIR=${HOME}/qt_local_build
-                  # Temporary for Ubuntu 26 (see also update-alternatives above)
-                  export LLVM_INSTALL_DIR=/usr/lib/llvm-18
                   cd tablet_qt/tools
                   ./build_qt.py --build_linux_x86_64
             - name: Create tarfile
