@@ -160,6 +160,8 @@ jobs:
                   df -h
                   source ${HOME}/venv/bin/activate
                   export CAMCOPS_QT6_BASE_DIR=${HOME}/qt_local_build
+                  # Temporary for Ubuntu 26 (see also update-alternatives above)
+                  export LLVM_INSTALL_DIR=/usr/lib/llvm-18
                   cd tablet_qt/tools
                   ./build_qt.py --build_linux_x86_64
             - name: Create tarfile
