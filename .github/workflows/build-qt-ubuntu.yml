@@ -36,15 +36,12 @@ jobs:
 
                   sudo apt-get -y remove \
                   clang-20 \
-                  libclang-20-dev \
                   llvm-20 \
                   llvm-20-dev \
                   clang-21 \
-                  libclang-21-dev \
                   llvm-21 \
                   llvm-21-dev \
                   clang-22 \
-                  libclang-22-dev \
                   llvm-22 \
                   llvm-22-dev
 
