@@ -34,47 +34,6 @@ jobs:
                   ${GITHUB_WORKSPACE}/.github/scripts/change_apt_mirror.sh
                   ${GITHUB_WORKSPACE}/.github/scripts/add_apt_sources.sh
 
-                  sudo apt-get -y remove \
-                  clang-20 \
-                  clang-21 \
-                  clang-22 \
-                  clang-format-20 \
-                  clang-format-21 \
-                  clang-format-22 \
-                  libclang-common-20-dev:amd64 \
-                  libclang-common-21-dev:amd64 \
-                  libclang-common-22-dev:amd64 \
-                  libclang-cpp20 \
-                  libclang-cpp21 \
-                  libclang-cpp22 \
-                  libclang-rt-20-dev \
-                  libclang-rt-21-dev \
-                  libclang-rt-22-dev \
-                  libclang1-20 \
-                  libclang1-21 \
-                  libclang1-22 \
-                  liblldb-21 \
-                  lld-20 \
-                  lld-21 \
-                  lld-22 \
-                  lldb-21 \
-                  llvm-20 \
-                  llvm-20-dev \
-                  llvm-20-linker-tools \
-                  llvm-20-runtime \
-                  llvm-20-tools \
-                  llvm-21 \
-                  llvm-21-dev \
-                  llvm-21-linker-tools \
-                  llvm-21-runtime \
-                  llvm-21-tools \
-                  llvm-22 \
-                  llvm-22-dev \
-                  llvm-22-linker-tools \
-                  llvm-22-runtime \
-                  llvm-22-tools \
-                  python3-lldb-21
-
                   sudo apt-get -y install \
                   '^libxcb.*-dev' \
                   autoconf \
@@ -135,6 +94,47 @@ jobs:
                   wget \
                   yasm \
                   zlib1g-dev
+
+                  sudo apt-get -y remove \
+                  clang-20 \
+                  clang-21 \
+                  clang-22 \
+                  clang-format-20 \
+                  clang-format-21 \
+                  clang-format-22 \
+                  libclang-common-20-dev:amd64 \
+                  libclang-common-21-dev:amd64 \
+                  libclang-common-22-dev:amd64 \
+                  libclang-cpp20 \
+                  libclang-cpp21 \
+                  libclang-cpp22 \
+                  libclang-rt-20-dev \
+                  libclang-rt-21-dev \
+                  libclang-rt-22-dev \
+                  libclang1-20 \
+                  libclang1-21 \
+                  libclang1-22 \
+                  liblldb-21 \
+                  lld-20 \
+                  lld-21 \
+                  lld-22 \
+                  lldb-21 \
+                  llvm-20 \
+                  llvm-20-dev \
+                  llvm-20-linker-tools \
+                  llvm-20-runtime \
+                  llvm-20-tools \
+                  llvm-21 \
+                  llvm-21-dev \
+                  llvm-21-linker-tools \
+                  llvm-21-runtime \
+                  llvm-21-tools \
+                  llvm-22 \
+                  llvm-22-dev \
+                  llvm-22-linker-tools \
+                  llvm-22-runtime \
+                  llvm-22-tools \
+                  python3-lldb-21
 
                   sudo update-alternatives --remove-all clang
                   sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
